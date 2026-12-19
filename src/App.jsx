@@ -18,12 +18,12 @@ const icons = {
 
 const subjects = [
   { id:'math', name:'Математика', description:'Числа, рівняння, геометрія та логічне мислення.', icon:'math', themes:[
-    {name:'Дроби та відсотки', description:'Порівняння дробів, відсотки та задачі на пропорції.', material:'Дріб показує частину цілого. Щоб знайти відсоток від числа, переведіть відсоток у десятковий дріб і помножте на число.', concepts:['чисельник','знаменник','відсоток','пропорція'], example:'25% від 80 дорівнює 0,25 · 80 = 20.'},
+    {name:'Дроби та відсотки', description:'Порівняння дробів, відсотків та задач на пропорції.', material:'Дріб показує частину цілого. Щоб знайти відсоток від числа, переведіть відсоток у десятковий дріб і помножіть на число.', concepts:['чисельник','знаменник','відсоток','пропорція'], example:'25% від 80 дорівнює 0,25 · 80 = 20.'},
     {name:'Лінійні рівняння', description:'Розв’язування рівнянь і перевірка коренів.', material:'Рівняння має однакові значення ліворуч і праворуч від знака рівності. Метою є знайти невідоме число, виконуючи однакові перетворення з обома частинами.', concepts:['корінь рівняння','коефіцієнт','змінна'], example:'Для 3x − 6 = 9 маємо 3x = 15, тому x = 5.'},
   ]},
   { id:'history', name:'Історія України', description:'Минуле України та формування державності.', icon:'history', themes:[
     {name:'Київська Русь', description:'Утворення, розквіт і спадок Русі-України.', material:'Київська Русь — середньовічна держава у Східній Європі. Утворення Русі пов’язане з діяльністю династії Рюриковичів, а правління Ярослава Мудрого належить до періоду розквіту.', concepts:['Рюриковичі','Ярослав Мудрий','Руська правда'], example:'«Руська правда» Ярослава Мудрого містила норми судового права.'},
-    {name:'Козацька доба', description:'Козацтво, Військо Запорозьке та гетьманщина.', material:'Козацтво стало важливим чинником захисту українських земель. Запорозька Січ була козацькою організацією з військовою і політичною самоврядністю.', concepts:['Січ','гетьман','Військо Запорозьке'], example:'Богдан Хмельницький очолював Національно-визвольну війну.'},
+    {name:'Козацька доба', description:'Козацтво, Військо Запорозьке та гетьманщина.', material:'Козацтво стало важливим чинником захисту українських земель. Запорозька Січ була козацькою організацією з військовою і політичною самоврядностісті.', concepts:['Січ','гетьман','Військо Запорозьке'], example:'Богдан Хмельницький очолював Національно-визвольну війну.'},
   ]},
   { id:'language', name:'Українська мова', description:'Граматика, орфографія та культура мовлення.', icon:'language', themes:[
     {name:'Частини мови', description:'Розрізнення самостійних і службових частин мови.', material:'Самостійні частини мови називають предмети, ознаки, дії або кількість. Службові частини служать для зв’язку або вираження смислових відтінків.', concepts:['іменник','прикметник','дієслово','прийменник'], example:'У словосполученні «читати книгу» іменник — «книгу», а дієслово — «читати».'},
@@ -46,7 +46,7 @@ const subjects = [
     {name:'Хімічні реакції', description:'Типи реакцій і збереження маси.', material:'Під час хімічної реакції атоми перебудовуються в молекули й речовини. Масу речовин до реакції дорівнює маși продуктів.', concepts:['реагент','продукт','валентність','умови реакції'], example:'2H₂ + O₂ → 2H₂O.'},
   ]},
   { id:'biology', name:'Біологія', description:'Живі організми, клітини та екосистеми.', icon:'biology', themes:[
-    {name:'Клітина', description:'Будова рослинної й тваринної клітини.', material:'Клітина — основна структурна одиниця життя. У ядрі міститься генетична інформація, а органели виконують різні життєві функції.', concepts:['ядро','цитоплазма','оболонка','мітохондрії'], example:'Хлоропласти у рослинної клітини беруть участь у фотосинтезі.'},
+    {name:'Клітина', description:'Будова рослинної й тваринної клітини.', material:'Клітина — основна структурна одиниця життя. У ядрі міститься генетична інформація, а органели виконують різні життєві функції.', concepts:['ядре','цитоплазма','оболонка','мітохондрії'], example:'Хлоропласти у рослинної клітини беруть участь у фотосинтезі.'},
     {name:'Екосистеми', description:'Ланцюги живлення та взаємозв’язки.', material:'Екосистема — спільнота живих організмів і середовища їх існування. Енергія у ланцюзі живлення передається від продуцентів до споживачів.', concepts:['продуценти','консументи','редуценти','ланцюг живлення'], example:'Трава → коник → жаба → змія.'},
   ]},
   { id:'geography', name:'Географія', description:'Природа Землі, карта та населення.', icon:'geography', themes:[
@@ -58,20 +58,20 @@ const subjects = [
     {name:'Системи числення', description:'Двійкова та десяткова системи.', material:'У двійковій системі є лише цифри 0 і 1. Кожен розряд двійкового числа має вагу степені числа 2.', concepts:['розряд','біт','байт','основа системи'], example:'Двійкове число 101 дорівнює 1·4 + 0·2 + 1·1 = 5.'},
   ]},
   { id:'world', name:'Всесвітня історія', description:'Культури та події світової історії.', icon:'world', themes:[
-    {name:'Давні цивілізації', description:'Межиріччя, Єгипет та античні міста.', material:'Перші міські цивілізації виникли біля великих річок. Їхнім досягненням були писемність, поливне землеробство, закони та монументальна архітектура.', concepts:['Межиріччя','клинопис','Ніл','поліс'], example:'Клинопис — одна з найдавніших систем письма у Месопотамії.'},
+    {name:'Давні цивілізації', description:'Межиріччя, Єгипет та античні міста.', material:'Перші міські цивілізації виникли біля великих річок. Їєн досягненням були писемність, поливне землеробство, закони та монументальна архітектура.', concepts:['Межиріччя','клинопис','Ніл','поліс'], example:'Клинопис — одна з найдавніших систем письма у Месопотамії.'},
     {name:'Середньовіччя', description:'Феодальні відносини і середньовічні держави.', material:'У середньовічній Європі феодальні відносини пов’язують короля, васалів і селянина. Середньовічні міста поступово набувають економічної автономії.', concepts:['феодалізм','васал','цех','хрестові походи'], example:'Васал отримував лен за військову службу сеньору.'},
   ]},
   { id:'civics', name:'Громадянська освіта', description:'Права, обов’язки та демократичні цінності.', icon:'civics', themes:[
     {name:'Права людини', description:'Основні права та свободи громадян.', material:'Права людини належать кожному від народження й мають поважатися державою. До основних належать право на життя, освіту, свободу думки та захист приватності.', concepts:['гідність','рівність','свобода','відповідальність'], example:'Конвенція ООН про права дитини захищає права дітей.'},
     {name:'Демократія', description:'Вибори, участь і верховенство права.', material:'Демократія передбачає участь громадян у прийнятті рішень та дотримання прав меншості. Вибори мають бути вільними, чесними й регулярними.', concepts:['вибори','парламент','суспільний договір','закон'], example:'Громадяни можуть впливати на рішення через вибори та громадські ініціативи.'},
   ]},
-  { id:'foreign', name:'Зарубіжна література', description:'Класичні й сучасні світові твори.', icon:'foreign', themes:[
+  { id:'foreign', name:'Зарубіжна література', description:'Классичні й сучасні світові твори.', icon:'foreign', themes:[
     {name:'Антична міфологія', description:'Міфи Давньої Греції та символи героїв.', material:'Античні міфи пояснювали явища світу й передавали моральні уроки. Герої міфів долають випробування завдяки хоробрості й розуму.', concepts:['міф','герой','олімпійські боги','алегорія'], example:'Геракл проходив дванадцять подвигів як випробування.'},
     {name:'Казка і фольклор', description:'Сюжетні мотиви народних казок.', material:'Фольклорна казка передає народні уявлення про добро, справедливість і розум. Повторення подій і магічні числа створюють своєрідний ритм сюжету.', concepts:['казковий світ','повтор','міжнародний сюжет','мораль'], example:'У багатьох казках герой триразово долає випробування.'},
   ]},
   { id:'astronomy', name:'Астрономія', description:'Планети, зорі та будова Всесвіту.', icon:'astronomy', themes:[
     {name:'Сонячна система', description:'Планети, супутники й малі тіла.', material:'Сонячна система складається зі Сонця та небесних тіл, що рухаються навколо нього під дією гравітації. Планети поділяють на внутрішні кам’яні й зовнішні газові.', concepts:['планета','супутник','астероїд','комета'], example:'Земля — третя планета від Сонця.'},
-    {name:'Зорі', description:'Будова зорі й їхня еволюція.', material:'Зорі — розжарені небесні кулі, у яких проходять термоядерні реакції. Основна характеристика зорі — спектральний клас, пов’язаний з температурою.', concepts:['спектр','світність','червоний гігант','білий карлик'], example:'Сонце належить до жовтих карликів головної послідовності.'},
+    {name:'Зорі', description:'Будова зорі й їхня еволюція.', material:'Зорі — розжарені небесні кулі, у яких проходять термоядерні реакції. Основна характеристика зорі — спектральний класс, пов’язаний з температурою.', concepts:['спектр',' світність','червоний гігант','білий карлик'], example:'Сонце належить до жовтих карликів головної послідовності.'},
   ]},
 ]
 
@@ -85,11 +85,9 @@ const defaultProgress = {
   examLessons:0, examPerfect:0, mistakeSessions:0, mistakePerfect:0
 }
 
-const PROGRESS_STORAGE_KEY = 'blackboard-ai-2:progress'
-
 function readProgress(){
   try {
-    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY)
+    const raw = localStorage.getItem('blackboard-ai-2:progress')
     if (!raw) return defaultProgress
     const parsed = JSON.parse(raw)
     return {
@@ -122,7 +120,7 @@ function readProgress(){
 }
 
 function saveProgress(progress) {
-  localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress))
+  localStorage.setItem('blackboard-ai-2:progress', JSON.stringify(progress))
 }
 
 function App(){
@@ -220,6 +218,13 @@ function App(){
     })
   }
 
+  const applyAccent=(accent)=>{
+    // Apply accent color logic
+    document.documentElement.style.setProperty('--accent', accent)
+    document.documentElement.style.setProperty('--accent-rgb', `${accent.split('-')[1]||'139'},${accent.split('-')[2]||'53'},${accent.split('-')[3]||'255'}`)
+    document.documentElement.style.setProperty('--accent-hue', Number(accent.split('-')[0])||265)
+  }
+
   return (
     <div className="app-shell">
       <Header page={page} navigate={navigate} openSettings={()=>setSettingsOpen(true)} openMusic={()=>setMusicOpen(true)} openBackground={()=>setBackgroundOpen(true)} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} progress={progress}/>
@@ -301,7 +306,7 @@ function Home({navigate,progress}){
       </div>
       <div className="relative mx-auto h-[280px] w-full max-w-[390px]">
         <div className="hero-illustration-glow absolute inset-8 rounded-full bg-violet-600/10 blur-3xl"/>
-        <div className="hero-illustration-card absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rotate-6 rounded-[2rem] border border-zinc-700 bg-zinc-900/80 p-5 shadow-2xl">
+        <div className="hero-illustration-card absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rotate-6 rounded-[2rem] border border-zinc-900 bg-zinc-900/80 p-5 shadow-2xl">
           <div className="h-full rounded-xl border border-zinc-800 bg-[#111114] p-4">
             <div className="mb-4 flex items-center gap-2"><div className="hero-illustration-dot h-2 w-2 rounded-full bg-violet-400"/><div className="h-2 w-24 rounded-full bg-zinc-700"/></div>
             <div className="space-y-3"><div className="hero-illustration-line h-2.5 rounded-full bg-zinc-800"/><div className="hero-illustration-line h-2.5 w-4/5 rounded-full bg-zinc-800"/><div className="hero-illustration-line h-2.5 w-3/5 rounded-full bg-zinc-800"/></div>
@@ -329,7 +334,7 @@ function Home({navigate,progress}){
       </div>
     </section>
     <section className="mt-12 grid gap-3 md:grid-cols-3">
-      {[['Персональний темп','Навчайся тоді, коли тобі зручно.',Clock3],['Розумні пояснення','Отримуй зрозумілі приклади від AI.',Bot],['Відстеження прогресу','Бач прогрес і розвивай сильні сторони.',Trophy]].map(([title,text,Icon])=><div key={title} className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5"><Icon size={22} className="mb-4 text-violet-400"/><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p></div>)}
+      {[['Персональний темп','Навчайся тоді, коли тобі зручно',Clock3],['Розумні пояснення','Отримуй зрозумілі приклади від AI.',Bot],['Відстеження прогресу','Бач прогрес і розвивай сильні сторони.',Trophy]].map(([title,text,Icon])=><div key={title} className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5"><Icon size={22} className="mb-4 text-violet-400"/><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p></div>)}
     </section>
   </div>
 }
@@ -410,367 +415,3 @@ function LearningPage({learning,navigate,setResult,completeLesson}){
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-violet-400">{learning.subject.name}</p><h1 className="mt-1 text-xl font-bold md:text-2xl">{learning.theme.name}</h1></div><div className="flex gap-2"><div className="flex h-10 items-center gap-2 rounded-lg border border-zinc-800 px-3 text-sm text-zinc-400"><Clock3 size={16}/>{learning.exam?`${String(Math.floor(examSeconds/60)).padStart(2,'0)}:${String(examSeconds%60).padStart(2,'0')}`:time}</div>{['math','physics'].includes(learning.subject.id)&&<button onClick={()=>setCalculatorOpen(!calculatorOpen)} className="grid h-10 w-10 place-items-center rounded-lg border border-zinc-800 text-zinc-400 hover:border-violet-500/50" title="Калькулятор"><CalculatorIcon size={17}/></button>}<div className="flex h-10 items-center gap-2 rounded-lg border border-zinc-800 px-3 text-sm"><Award size={16} className="text-violet-400"/><span>{points}</span></div></div></div>
     <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-zinc-800"><div className="h-full rounded-full bg-violet-500 transition-all" style={{width:`${progress}%`}}/></div>
     <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
-      <aside className="h-fit rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><div className="mb-4 flex items-center gap-2 text-violet-400"><BookOpen size={18}/><h2 className="text-sm font-semibold text-white">Навчальний матеріал</h2></div><p className="text-sm leading-6 text-zinc-400">{learning.theme.material}</p><h3 className="mt-5 text-xs uppercase tracking-wider text-zinc-500">Основні поняття</h3><div className="mt-2 flex flex-wrap gap-2">{learning.theme.concepts.map(c=><span key={c} className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-400">{c}</span>)}</div><h3 className="mt-5 text-xs uppercase tracking-wider text-zinc-500">Приклад</h3><p className="mt-2 rounded-lg border border-zinc-800 bg-zinc-950 p-3 text-sm leading-6 text-zinc-400">{learning.theme.example}</p></aside>
-      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5 md:p-7">
-        <div className="mb-5 flex items-center justify-between"><span className="text-xs text-zinc-500">Запитання {index+1} з {learning.questions.length}</span><span className="rounded-full border border-zinc-800 px-2 py-1 text-[10px] text-zinc-500">{learning.difficulty}</span></div>
-        <h2 className="text-lg font-bold leading-7 md:text-xl">{q[0]}</h2>
-        <div className="mt-6 space-y-3">{q[1].map((answer,i)=>{let style='border-zinc-800 bg-zinc-950/50 hover:border-zinc-600';if(answered&&answer===q[2])style='border-emerald-500/70 bg-emerald-500/10';else if(answered&&answer===selected&&answer!==q[2])style='border-red-500/70 bg-red-500/10';return <button key={answer} disabled={answered} onClick={()=>choose(answer)} className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 text-left text-sm transition ${style}`}><span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-xs ${answered&&answer===q[2]?'border-emerald-500 text-emerald-400':answered&&answer===selected?'border-red-500 text-red-400':'border-zinc-700 text-zinc-500'}`}>{String.fromCharCode(65+i)}</span><span>{answer}</span>{answered&&answer===q[2]&&<Check size={17} className="ml-auto text-emerald-400"/>}</button>})}</div>
-        {answered&&<div className={`mt-5 rounded-xl border p-4 ${selected===q[2]?'border-emerald-500/20 bg-emerald-500/[.07]':'border-violet-500/20 bg-violet-500/[.07]'}`}><div className="flex items-center gap-2 text-sm font-semibold">{selected===q[2]?<><Check size={17} className="text-emerald-400"/>Правильно!</>:<><AlertCircle size={17} className="text-violet-400"/>Пояснення AI-наставника</>}</div><p className="mt-2 text-sm leading-6 text-zinc-400">{q[3]}</p><button onClick={next} className="mt-4 flex h-11 items-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-semibold hover:bg-violet-500">{index+1===learning.questions.length?'Показати результат':'Наступне запитання'}<ChevronRight size={16}/></button></div>
-      </section>
-    </div>
-  </div>
-}
-
-function ResultsPage({result,navigate,repeat}){
-  const level=result.accuracy>=90?'Високий':result.accuracy>=60?'Середній':'Потребує повторення'
-  return <div className="results-page fade-in mx-auto max-w-[760px] px-4 pb-16 pt-10 md:px-8">
-    <div className="rounded-3xl border border-zinc-800 bg-zinc-900/55 p-6 text-center md:p-10">
-      <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-violet-500/15 text-violet-400"><Trophy size={32}/></div>
-      <p className="mt-5 text-xs uppercase tracking-[.18em] text-violet-400">Заняття завершено</p>
-      <h1 className="mt-2 text-3xl font-bold">{result.subject.name}</h1><p className="mt-2 text-zinc-500">{result.theme.name}</p>
-      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">{[['Запитань',result.total],['Правильних',result.correct],['Точність',`${result.accuracy}%`],['Бали',`+${result.points}`]].map(([label,value])=><div key={label} className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4"><div className="text-xl font-bold text-white">{value}</div><div className="mt-1 text-xs text-zinc-500">{label}</div></div>)}</div>
-      <div className="mt-5 rounded-xl border border-zinc-800 p-4 text-left"><div className="flex items-center justify-between"><span className="text-sm text-zinc-400">Рівень засвоєння</span><span className="text-sm font-semibold text-violet-300">{level}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800"><div className="h-full rounded-full bg-violet-500" style={{width:`${result.accuracy}%`}}/></div><p className="mt-3 text-sm leading-6 text-zinc-500">{result.accuracy>=80?'Чудовий результат! Повторіть один складний приклад і переходьте до нової теми.':'Рекомендуємо переглянути основні поняття теми та пройти заняття ще раз.'}</p></div>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center"><button onClick={repeat} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-semibold hover:bg-violet-500"><RotateCcw size={16}/>Пройти ще раз</button><button onClick={()=>navigate('subjects')} className="h-11 rounded-lg border border-zinc-700 px-4 text-sm hover:border-zinc-500">Обрати іншу тему</button><button onClick={()=>navigate('home')} className="h-11 rounded-lg px-4 text-sm text-zinc-400 hover:text-white">Повернутися на головну</button></div>
-    </div>
-  </div>
-}
-
-function offlineReply(text,subject){
-  const lower=text.toLowerCase()
-  if(lower.includes('помил')||lower.includes('неправиль')) return `Розберемо помилку крок за кроком: спочатку перевір правильне означення, потім підстав дані в формулу або алгоритм та порівняй проміжні кроки. У темі «${subject?.name||'навчальний предмет'}» найважливіше не запам’ятати відповідь, а зрозуміти ланцюжок міркування.`
-  if(lower.includes('приклад')||lower.includes('завдан')) return `Спробуй такий приклад з предмета «${subject?.name||'навчання'}»: ${subject?.themes[0].example||'визнач умову задачі, виділи дані та обери правило.'} Спочатку запиши дано, потім потрібну величину й поясни кожен крок.`
-  return `Звісно. Щодо теми «${subject?.name||'Навчання'}»: розділимо складне поняття на три кроки — 1) прочитай означення, 2) розглянь приклад, 3) перевір себе коротким завданням. Спробуй сформулювати, що саме залишилося незрозумілим.`
-}
-
-function Chat({subject}){
-  const [messages,setMessages]=useState([{role:'assistant',text:'Привіт! Я твій AI-репетитор. Обери складну тему або надішли задачу — розберемо її разом простими словами.'}])
-  const [text,setText]=useState(''); const [loading,setLoading]=useState(false)
-  const send=async()=>{
-    if(!text.trim())return
-    const userText=text.trim(); setMessages(m=>[...m,{role:'user',text:userText}]);setText('');setLoading(true)
-    // Simple local responses without API key
-    const lower=userText.toLowerCase()
-    let reply=''
-    if(lower.includes('привіт')||lower.includes('хай')) reply='Привіт! Я твій AI-репетитор. Я можу допомогти розібратися у темі, викладати матеріали та розв'язувати задачки. Що вас цікавить?'
-    else if(lower.includes('дякую')||lower.includes('thanks')) reply='Будь ласка! Я з радістю допоможу ще з якимись питаннями з теми ' + (subject?.name||'навчання') + '.'
-    else if(lower.includes('помил')||lower.includes('неправиль')) reply='Розберемо помилку: спочатку перевір правильне означення, потім підстав дані в формулу або алгоритм. У темі ' + (subject?.name||'навчання') + ' важливо зрозуміти ланцюжок міркування, а не просто запам’ятати відповідь.'
-    else if(lower.includes('приклад')||lower.includes('завдан')) reply='Спробуй такий приклад: визнач умову задачі, виділи дані та оберіть правило. Спочатку запиши дано, потім потрібну величину й поясни кожен крок.'
-    else if(lower.includes('фізика')||lower.includes('математика')) reply='У темі ' + (subject?.name||'навчання') + ' можемо розглянути відповідні принципи. Що саме вас цікавить — теоретичні принципи, приклади або розв'язання задач?'
-    else reply='Чудово! У темі ' + (subject?.name||'навчання') + ' розберемо це разом. Можемо сформулювати проблему простішими словами або я дам подсказку для розв'язання. Що саме вас цікавить?'
-    await new Promise(r=>setTimeout(r,300))
-    setMessages(m=>[...m,{role:'assistant',text:reply}]);setLoading(false)
-  }
-  return <div className="chat-page fade-in mx-auto flex h-[calc(100vh-72px)] max-w-[1000px] flex-col px-4 pb-4 pt-5 md:px-8">
-    <div className="mb-4 flex items-center justify-between"><div><p className="text-xs text-violet-400">AI-наставник</p><h1 className="mt-1 text-2xl font-bold">Розберемо разом</h1></div>{subject&&<span className="rounded-full border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400">{subject.name}</span>}</div>
-    <div className="flex-1 overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 md:p-6">{messages.map((m,i)=><div key={i} className={`mb-4 flex ${m.role==='user'?'justify-end':'justify-start'}`}><div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.role==='user'?'bg-violet-600 text-white':'border border-zinc-800 bg-zinc-950 text-zinc-300'}`}>{m.text}</div></div>)}{loading&&<div className="ai-thinking flex gap-1 rounded-2xl border border-zinc-800 bg-zinc-950 p-3 text-zinc-500"><span>•</span><span>•</span><span>•</span></div>}</div>
-    <div className="mt-3 flex gap-2"><input value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==='Enter'&&!e.shiftKey&&send()} placeholder="Запитання або текст задачі..." className="h-12 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-4 outline-none focus:border-violet-500/60"/><button onClick={send} disabled={loading} className="grid h-12 w-12 place-items-center rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50"><Send size={18}/></button></div>
-  </div>
-}
-
-const achievementData=[
-  ['Перший крок','Перше завершене заняття',Award],['Відмінник','100% правильних відповідей',Crown],['Наполеgliвість','5 завершених занять',Target],['Майстер знань','100 набраних балів',Trophy],['Дослідник','Заняття з 5 предметів',Compass]
-]
-
-function CountUp({value,suffix=''}) {
-  const [shown,setShown]=useState(0)
-  useEffect(()=>{
-    const target=Number(value)||0
-    if(target===0)return
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if(reduced){
-      const frame=requestAnimationFrame(()=>setShown(target))
-      return()=>cancelAnimationFrame(frame)
-    }
-    const duration=650
-    const started=performance.now()
-    let frame
-    const tick=(now)=>{
-      const progress=Math.min((now-started)/duration,1)
-      const eased=1-Math.pow(1-progress,3)
-      setShown(Math.round(target*eased))
-      if(progress<1)frame=requestAnimationFrame(tick)
-    }
-    frame=requestAnimationFrame(tick)
-    return()=>cancelAnimationFrame(frame)
-  },[value])
-  return <span>{shown}{suffix}</span>
-}
-
-function ProgressPage({progress}){
-  const average=progress.completed?Math.round((progress.accuracySum||0)/progress.completed):0
-  const streak = progress.activeDays.length > 0 ? (() => { const dayKey = new Date().toISOString().split('T')[0]; let cursor = dayKey; let count = 0; while (progress.activeDays.includes(cursor)) { count++; cursor = new Date(new Date(cursor).getTime() - 86400000).toISOString().split('T')[0]; } return count; })() : 0
-  return <div className="progress-page fade-in mx-auto max-w-[1100px] px-4 pb-16 pt-8 md:px-8 md:pt-10"><div className="mb-7"><p className="text-xs uppercase tracking-[.18em] text-violet-400">Аналітика</p><h1 className="mt-2 text-3xl font-bold">Мій прогрес</h1></div>
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[
-      ['Накопичено балів',<CountUp key="points" value={progress.totalPoints||0}/>,Trophy],
-      ['Завершено занять',<CountUp key="completed" value={progress.completed||0}/>,GraduationCap],
-      ['Середня точність',<CountUp key="average" value={average} suffix="%"/>,Target],
-      ['Досягнення',<CountUp key="achievements" value={(progress.achievements||[]).length}/>,Award],
-      ['Стрика днів', <CountUp key="streak" value={streak}/>,Calendar],
-
-    ].map(([label,value,Icon])=><div key={label} className="stat-card rounded-2xl border border-zinc-800 bg-zinc-900/55 p-4 md:p-5"><Icon size={20} className="mb-4 text-violet-400"/><div className="text-2xl font-bold">{value}</div><div className="mt-1 text-xs text-zinc-500">{label}</div></div>))}</div>
-    <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_330px]"><section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Прогрес за предметами</h2><div className="space-y-4">{subjects.map(subject=>{const stat=progress.bySubject?.[subject.id];const Icon=icons[subject.icon];return stat?<div key={subject.id} className="grid grid-cols-[40px_1fr_auto] items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-lg bg-violet-500/10 text-violet-400"><Icon size={18}/></div><div><div className="mb-2 flex justify-between text-sm"><span>{subject.name}</span><span className="text-zinc-500">{stat?.accuracy?.toFixed(0)||'0'}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-zinc-800"><div className="h-full bg-violet-500" style={{width:`${stat?.accuracy?.toFixed(0)||0}%`}}/></div></div><span className="text-xs text-zinc-500">{stat?.completed||0} зан.</span></div>:null})}{!Object.keys(progress.bySubject||{}).length&&<div className="py-8 text-center text-sm text-zinc-500">Пройдіть перше заняття, щоб побачити прогрес.</div>}</div></section>
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Досягнення</h2><div className="space-y-3">{achievementData.map(([name,desc,Icon])=>{const got=(progress.achievements||[]).includes(name);return <div key={name} className={`flex items-center gap-3 rounded-xl border p-3 ${got?'border-violet-500/30 bg-violet-500/[.08]':'border-zinc-800 opacity-50'}`}><div className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800"><Icon size={17} className={got?'text-violet-400':'text-zinc-500'}/></div><div><div className="text-sm font-semibold">{name}</div><div className="mt-0.5 text-xs text-zinc-500">{desc}</div></div>{got&&<Check size={16} className="ml-auto text-emerald-400"/>}</div>})}</div></section></div>
-    <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Останні заняття</h2>{progress.history?.length?<div className="space-y-2">{progress.history.slice(0,6).map((h,i)=><div key={i} className="flex items-center gap-3 rounded-xl border border-zinc-800/70 px-3 py-3"><div className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800 text-violet-400"><BookOpen size={16}/></div><div className="min-w-0 flex-1"><div className="truncate text-sm font-semibold">{h.subjectName||h.subjectId}</div><div className="mt-1 text-xs text-zinc-500">{h.theme?.name||'Навчання'} · {new Date(h.date).toLocaleDateString('uk-UA')}</div></div><div className="text-right"><div className="text-sm font-semibold">{h.accuracy}%</div><div className="text-xs text-zinc-500">+{h.points}</div></div></div>)}</div>:<div className="py-8 text-center text-sm text-zinc-500">Історія занять порожня.</div>}</section>
-  </div>
-}
-
-function SimpleCalculator({close}) {
-  const [expression,setExpression]=useState('')
-  const [result,setResult]=useState('')
-  const append=(value)=>{setExpression(v=>v+value);setResult('')}
-  const calculate=()=>{
-    if(!/^[-+*/().\d\s]+$/.test(expression)) { setResult('Помилка'); return }
-    try { setResult(String(Function(`"use strict"; return (${expression.replaceAll('×','*').replaceAll('÷','/')})`)())) }
-    catch { setResult('Помилка') }
-  }
-  return <div className="fixed bottom-5 right-5 z-[70] w-[280px] rounded-2xl border border-zinc-800 bg-[#18181b] p-4 shadow-2xl">
-    <div className="mb-3 flex items-center justify-between"><span className="text-sm font-semibold">Калькулятор</span><button onClick={close} className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800"><X size={16}/></button></div>
-    <div className="mb-3 min-h-[52px] rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-right"><div className="truncate text-sm text-zinc-500">{expression||'0'}</div><div className="mt-1 text-xl font-bold">{result}</div></div>
-    <div className="grid grid-cols-4 gap-2">{['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','.','+'].map(k=><button key={k} onClick={()=>k==='C'?setExpression(''):append(k==='−'?'-':k)} className="h-10 rounded-lg border border-zinc-800 bg-zinc-900 text-sm hover:border-violet-500/50">{k}</button>)}</div>
-    <button onClick={calculate} className="mt-2 h-10 w-full rounded-lg bg-violet-600 text-sm font-semibold">=</button>
-  </div>
-}
-
-function NotesPage(){
-  const [notes,setNotes]=useState(()=>{try{return JSON.parse(localStorage.getItem('blackboard-notes'))||[]}catch{return []}})
-  const [draft,setDraft]=useState(null)
-  const [query,setQuery]=useState('')
-  const save=(note)=>{
-    const next=note.id?[...notes.map(n=>n.id===note.id?note:n)]:[{...note,id:crypto.randomUUID(),createdAt:new Date().toISOString()},...notes]
-    setNotes(next);localStorage.setItem('blackboard-notes',JSON.stringify(next));setDraft(null)
-  }
-  const remove=(id)=>{const next=notes.filter(n=>n.id!==id);setNotes(next);localStorage.setItem('blackboard-notes',JSON.stringify(next))}
-  const filtered=notes.filter(n=>`${n.title} ${n.content}`.toLowerCase().includes(query.toLowerCase()))
-  return <div className="notes-page fade-in mx-auto max-w-[1100px] px-4 pb-16 pt-8 md:px-8 md:pt-10">
-    <div className="mb-7 flex items-end justify-between gap-4"><div><p className="text-xs text-violet-400">Особистий простір</p><h1 className="mt-2 text-3xl font-bold">Мої конспекти</h1></div><button onClick={()=>setDraft({title:'',content:''})} className="flex h-11 items-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold"><Plus size={16}/>Створити</button></div>
-    <div className="relative mb-5"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Пошук у конспектах..." className="h-12 w-full rounded-xl border border-zinc-800 bg-zinc-900/60 pl-10 pr-4 outline-none"/></div>
-    {filtered.length?<div className="grid gap-4 md:grid-cols-2">{filtered.map(note=><article key={note.id} className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><div className="flex items-start justify-between"><div><h2 className="font-semibold">{note.title}</h2><p className="mt-1 text-xs text-zinc-500">{new Date(note.createdAt).toLocaleDateString('uk-UA')}</p></div><div className="flex gap-1"><button onClick={()=>setDraft(note)} className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800 text-zinc-400"><FileText size={15}/></button><button onClick={()=>remove(note.id)} className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800 text-red-400"><Trash2 size={15}/></button></div></div><p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-zinc-400">{note.content}</p></article>)}</div>:<div className="rounded-2xl border border-zinc-800 py-16 text-center text-sm text-zinc-500">Тут з’являються твої конспекти.</div>}
-    {draft&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&setDraft(null)}><div className="w-full max-w-xl rounded-2xl border border-zinc-800 bg-[#18181b] p-5"><h2 className="mb-5 text-lg font-semibold">{draft.id?'Редагувати конспект':'Новий конспект'}</h2><input value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})} placeholder="Назва" className="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 outline-none"/><textarea value={draft.content} onChange={e=>setDraft({...draft,content:e.target.value})} placeholder="Текст конспекту..." rows={10} className="mt-3 w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-sm outline-none"/><div className="mt-4 flex justify-end gap-2"><button onClick={()=>setDraft(null)} className="h-10 rounded-lg border border-zinc-700 px-4 text-sm">Скасувати</button><button disabled={!draft.title.trim()||!draft.content.trim()} onClick={()=>save(draft)} className="h-10 rounded-lg bg-violet-600 px-4 text-sm font-semibold disabled:opacity-50">Зберегти</button></div></div></div>}
-  </div>
-}
-
-function VoicePage({subject}) {
-  const [messages,setMessages]=useState([{role:'assistant',text:'Привіт! Я голосовий репетитор. Скажи запитання або надішли його текстом.'}])
-  const [text,setText]=useState(''); const [listening,setListening]=useState(false); const [loading,setLoading]=useState(false)
-  const recognitionRef=useRef(null)
-  const startListening=()=>{
-    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
-    if(!SpeechRecognition){setMessages(m=>[...m,{role:'assistant',text:'Цей браузер не підтримує голосове розпізнавання. Використай текстове поле.'}]);return}
-    const recognition=new SpeechRecognition();recognition.lang='uk-UA';recognition.interimResults=false
-    recognition.onresult=(event)=>{const value=event.results[0][0].transcript;setText(value)}
-    recognition.onend=()=>setListening(false)
-    recognitionRef.current=recognition;setListening(true);recognition.start()
-  }
-  const stopListening=()=>{recognitionRef.current?.stop();setListening(false)}
-  const send=async()=>{
-    if(!text.trim())return
-    const value=text.trim();setText('');setMessages(m=>[...m,{role:'user',text:value}]);setLoading(true)
-    const key=localStorage.getItem('openrouter-key')||''
-    if(!key||localStorage.getItem('blackboard-offline')==='true'){
-      await new Promise(r=>setTimeout(r,350));const reply=offlineReply(value,subject)
-      setMessages(m=>[...m,{role:'assistant',text:reply}]);if('speechSynthesis' in window){speechSynthesis.speak(new SpeechSynthesisUtterance(reply))}
-      setLoading(false);return
-    }
-    try{
-      const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${key}`},body:JSON.stringify({model:localStorage.getItem('openrouter-model')||'openrouter/free',messages:[{role:'system',content:`Ти українськомовний голосовий репетитор. Предмет: ${subject?.name||'загальне навчання'}. Пояснюй коротко.`},{role:'user',content:value}],temperature:.7})})
-      const data=await r.json();const reply=data.choices?.[0]?.message?.content||'Не вдалося отримати відповідь.'
-      setMessages(m=>[...m,{role:'assistant',text:reply}]);if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(reply))}
-    }catch{setMessages(m=>[...m,{role:'assistant',text:'Сталася помилка підключення. Перевір ключ у налаштуваннях.'}])}finally{setLoading(false)}
-  }
-  return <div className="voice-page fade-in mx-auto flex h-[calc(100vh-72px)] max-w-[1000px] flex-col px-4 pb-4 pt-5 md:px-8">
-    <div className="mb-4 flex items-center justify-between"><div><p className="text-xs text-violet-400">Голосовий репетитор</p><h1 className="mt-1 text-2xl font-bold">Voice AI</h1></div>{subject&&<span className="rounded-full border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400">{subject.name}</span>}</div>
-    <div className="mb-3 flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4"><button onClick={listening?stopListening:startListening} className={`grid h-14 w-14 place-items-center rounded-full ${listening?'bg-red-500 animate-pulse':'bg-violet-600'}`}>{listening?<MicOff size={22}/>:<Mic size={22}/>}</button><div><div className="text-sm font-semibold">{listening?'Слухаю...':'Мікрофон вимкнено'}</div><div className="mt-1 text-xs text-zinc-500">{listening?'Скажи своє запитання українською':'Натисну, щоб говорити'}</div></div></div>
-    <div className="flex-1 overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 md:p-6">{messages.map((m,i)=><div key={i} className={`mb-4 flex ${m.role==='user'?'justify-end':'justify-start'}`}><div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.role==='user'?'bg-violet-600':'border border-zinc-800 bg-zinc-950 text-zinc-300'}`}>{m.text}</div></div>)}{loading&&<div className="text-sm text-zinc-500">Думаю...</div>}</div>
-    <div className="mt-3 flex gap-2"><input value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()} placeholder="Запитання для Voice AI..." className="h-12 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-4 outline-none focus:border-violet-500/60"/><button onClick={send} disabled={loading} className="grid h-12 w-12 place-items-center rounded-xl bg-violet-600 disabled:opacity-50"><Send size={18}/></button></div>
-  </div>
-}
-
-function MusicModal({close}) {
-  const [query,setQuery]=useState('')
-  const [tracks,setTracks]=useState([])
-  const [queue,setQueue]=useState([])
-  const [current,setCurrent]=useState(null)
-  const [loading,setLoading]=useState(false)
-  const [error,setError]=useState('')
-  const [isPlaying,setIsPlaying]=useState(false)
-  const [progress,setProgress]=useState(0)
-  const [duration,setDuration]=useState(0)
-  const [volume,setVolume]=useState(()=>Number(localStorage.getItem('blackboard-music-volume')||0.8))
-  const [repeat,setRepeat]=useState('off')
-  const [favorites,setFavorites]=useState(()=>{try{return JSON.parse(localStorage.getItem('blackboard-music-favorites')||'[]')}catch{return []}})
-  const [view,setView]=useState('search')
-  const [playlists,setPlaylists]=useState(()=>{try{return JSON.parse(localStorage.getItem('blackboard-music-playlists')||'[]')}catch{return []}})
-  const [activePlaylistId,setActivePlaylistId]=useState(null)
-  const [playlistName,setPlaylistName]=useState('')
-  const audioRef=useRef(null)
-  const streamFallbackRef=useRef([])
-  const streamFallbackIndexRef=useRef(0)
-  const streamTimeoutRef=useRef(null)
-  const search=async()=>{
-    const term=query.trim()
-    if(!term)return
-    setLoading(true);setError('');setTracks([]);setCurrent(null)
-    try{
-      const [audiusResponse,archiveResponse]=await Promise.allSettled([
-        fetch(`/api/audius/v1/tracks/search?query=${encodeURIComponent(term)}&app_name=BlackboardAI&limit=100`).then(response=>{
-          if(!response.ok)throw new Error('Audius unavailable')
-          return response.json()
-        }),
-        fetch(`/api/archive/advancedsearch.php?q=${encodeURIComponent(`title:(${term}) AND mediatype:(audio)`)}&fl[]=identifier&fl[]=title&fl[]=creator&rows=50&page=1&output=json`).then(response=>{
-          if(!response.ok)throw new Error('Archive unavailable')
-          return response.json()
-        }),
-      ])
-      const normalize=(value)=>String(value||'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
-      const queryKey=normalize(term)
-      const combined=audiusResponse.status==='fulfilled'?(audiusResponse.value.data||[])
-        .filter(item=>item.is_streamable!==false&&item.is_available!==false)
-        .map(item=>({
-          id:`audius-${item.id}`,
-          title:item.title||'',
-          artist:item.user?.name||item.user?.handle||'Невідомий виконавець',
-          album:item.genre||'',
-          artwork:item.artwork?.['480x480']||item.artwork?.['150x150']||'',
-          preview:`/api/audius-stream/${item.id}`,
-          trackId:item.id,
-          duration:item.duration||0,
-          provider:'Full',
-        })):[]
-      if(archiveResponse.status==='fulfilled'){
-        for(const item of archiveResponse.value.response?.docs||[]){
-          combined.push({
-            id:`archive-${item.identifier}`,
-            title:item.title||item.identifier||'Без назви',
-            artist:item.creator||'Internet Archive',
-            album:'Archive',
-            artwork:'',
-            preview:`/api/archive-stream/${item.identifier}`,
-            trackId:item.identifier,
-            duration:0,
-            provider:'Full',
-          })
-        }
-      }
-      const seen=new Set()
-      const deduplicated=[]
-      const prioritized=[...combined].sort((a,b)=>{
-        const aTitle=normalize(a.title)
-        const bTitle=normalize(b.title)
-        const aArtist=normalize(a.artist)
-        const bArtist=normalize(b.artist)
-        const score=(title,artist)=>{
-          let value=0
-          if(`${title} ${artist}`===queryKey)value+=100
-          if(title===queryKey)value+=70
-          if(queryKey.includes(title)&&title.length>3)value+=35
-          if(title.includes(queryKey)&&queryKey.length>3)value+=30
-          if(queryKey.includes(artist)&&artist.length>3)value+=20
-          return value
-        }
-        return score(bTitle,bArtist)-score(aTitle,aArtist)
-      })
-      for(const track of prioritized){
-        const key=`${normalize(track.title)} ${normalize(track.artist)}`
-        if(seen.has(key)||!key||(track.provider==='Full'&&!track.preview))continue
-        seen.add(key);deduplicated.push(track)
-      }
-      setTracks(deduplicated)
-      setQueue(deduplicated)
-      if(!deduplicated.length)setError('Нічого не знайдено. Спробуй назву пісні, виконавця або уривок тексту.')
-    }catch{
-      setError('Не вдалося виконати пошук. Перевір підключення до інтернету.')
-    }finally{setLoading(false)}
-  }
-  const play=(track)=>{
-    setCurrent(track)
-    setError('')
-    setProgress(0)
-    setDuration(track.duration||0)
-    const audio=audioRef.current
-    if(!audio)return
-    if(streamTimeoutRef.current)window.clearTimeout(streamTimeoutRef.current)
-    streamFallbackIndexRef.current=0
-    streamFallbackRef.current=[track.preview].filter(Boolean)
-    audio.dataset.trackId=track.id
-    audio.src=streamFallbackRef.current[0]
-    audio.load()
-    const playRequest=audio.play()
-    if(playRequest)playRequest.catch(()=>setError('Не вдалося запустити трек. Спробуй інший результат.'))
-    streamTimeoutRef.current=window.setTimeout(()=>{
-      if(audio.readyState>=2) return
-      const nextIndex=streamFallbackIndexRef.current+1
-      if(nextIndex<streamFallbackRef.current.length){
-        streamFallbackIndexRef.current=nextIndex
-        audio.src=streamFallbackRef.current[nextIndex]
-        audio.load()
-        void audio.play().catch(()=>{})
-      }
-    },12000)
-  }
-  const togglePlay=()=>{
-    const audio=audioRef.current
-    if(!audio)return
-    if(isPlaying){audio.pause();return}
-    if(current)play(current)
-  }
-  const moveTrack=(direction)=>{
-    if(queue.length===0||!current)return
-    const index=queue.findIndex(track=>track.id===current.id)
-    if(index<0)return
-    const nextIndex=(index+direction+queue.length)%queue.length
-    play(queue[nextIndex])
-  }
-  const seek=(value)=>{
-    const audio=audioRef.current
-    if(!audio||!duration)return
-    audio.currentTime=duration*value/100
-    setProgress(value)
-  }
-  const toggleFavorite=(track)=>{
-    setFavorites(currentFavorites=>{
-      const exists=currentFavorites.some(item=>item.id===track.id)
-      const next=exists?currentFavorites.filter(item=>item.id!==track.id):[track,...currentFavorites]
-      localStorage.setItem('blackboard-music-favorites',JSON.stringify(next))
-      return next
-    })
-  }
-  const savePlaylists=(next)=>{
-    setPlaylists(next)
-    localStorage.setItem('blackboard-music-playlists',JSON.stringify(next))
-  }
-  const createPlaylist=()=>{
-    const name=playlistName.trim()
-    if(!name)return
-    const next=[...playlists,{id:`playlist-${Date.now()}`,name,tracks:[]}]
-    savePlaylists(next)
-    setActivePlaylistId(next[next.length-1].id)
-    setPlaylistName('')
-  }
-  const addToActivePlaylist=(track)=>{
-    if(!activePlaylistId||!track)return
-    const next=playlists.map(playlist=>{
-      if(playlist.id!==activePlaylistId)return playlist
-      if(playlist.tracks.some(item=>item.id===track.id))return playlist
-      return {...playlist,tracks:[...playlist.tracks,track]}
-    })
-    savePlaylists(next)
-  }
-  const deletePlaylist=(id)=>{
-    const next=playlists.filter(playlist=>playlist.id!==id)
-    savePlaylists(next)
-    if(activePlaylistId===id)setActivePlaylistId(null)
-  }
-  const formatTime=(seconds)=>{
-    if(!Number.isFinite(seconds))return '0:00'
-    const total=Math.max(0,Math.floor(seconds))
-    return `${Math.floor(total/60)}:${String(total%60).padStart(2,'0')}`
-  }
-  useEffect(()=>{
-    const audio=audioRef.current
-    if(!audio)return
-    audio.volume=volume
-    localStorage.setItem('blackboard-music-volume',String(volume))
-  },[volume])
-  useEffect(()=>{
-    const audio=audioRef.current
-    if(!audio)return
