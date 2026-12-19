@@ -4,6 +4,13 @@
   --accent: #8b35ff;
   --accent-rgb: 139, 53, 255;
   --accent-hue: 265;
+  --theme-accent: #8b35ff;
+  --theme-accent-rgb: 139, 53, 255;
+  --theme-bg: #09090b;
+  --theme-card: #0d0d10;
+  --theme-text: #ffffff;
+  --theme-text-secondary: #71717a;
+  --theme-border: #27272a;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #ffffff;
   background: #09090b;
@@ -667,6 +674,32 @@ button { cursor: pointer; }
 
 .app-shell [class*="border-violet-"] {
   border-color: rgba(var(--accent-rgb), .42) !important;
+}
+
+/* Theme color overrides */
+.app-shell [class*="bg-zinc-900"],
+.app-shell [class*="bg-[#0d0d10]"],
+.app-shell [class*="bg-[#09090b]"],
+.app-shell [class*="bg-[#0b0b0f]"] {
+  background-color: var(--theme-bg) !important;
+}
+
+.app-shell [class*="bg-zinc-950"],
+.app-shell [class*="bg-[#18181b]"] {
+  background-color: var(--theme-card) !important;
+}
+
+.app-shell [class*="text-zinc-400"] {
+  color: var(--theme-text) !important;
+}
+
+.app-shell [class*="text-zinc-500"] {
+  color: var(--theme-text-secondary) !important;
+}
+
+.app-shell [class*="border-zinc-800"],
+.app-shell [class*="border-zinc-700"] {
+  border-color: var(--theme-border) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

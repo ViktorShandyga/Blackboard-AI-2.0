@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Atom, Award, BookOpen, Bot, Calculator, ChevronRight,
+  Atom, Award, BookOpen, Bot, Calendar, Calculator, ChevronRight,
   Clock3, Crown, FlaskConical, Globe2, GraduationCap, Languages, Leaf,
   Menu, MessageCircle, MonitorCog, Play, Search, Settings,
   Sparkles, Target, Trophy, Users, X, Zap, Check, AlertCircle,
   RotateCcw, ShieldCheck, Send, Library, Landmark, Compass, FileText,
   Mic, MicOff, Music, Trash2, Plus, Flame, Pause, SkipBack, SkipForward,
-  Palette as PaletteIcon, Timer, Calculator as CalculatorIcon
+  Palette as PaletteIcon, Timer, Calculator as CalculatorIcon, Eye, EyeOff
 } from 'lucide-react'
 
 const icons = {
@@ -153,8 +153,8 @@ const questionBank={
 }
 
 const defaultProgress = {
-  totalPoints:0, lessonsCompleted:0, answered:0, correct:0,
-  bestStreak:0, bySubject:{}, unlockedAchievements:{},
+  totalPoints:0, lessonsCompleted:0, answered:0, correct:0, completed:0, accuracySum:0,
+  bestStreak:0, bySubject:{}, unlockedAchievements:[], history:[],
   activeDays:[], dailyAnswered:{}, perfectLessons:0,
   totalSeconds:0, hardCorrect:0, bestQuickRound:0,
   nightAnswers:0, dawnAnswers:0, dailyCorrect:{},
@@ -172,11 +172,13 @@ function readProgress(){
     return {
       totalPoints: parsed.totalPoints ?? 0,
       lessonsCompleted: parsed.lessonsCompleted ?? 0,
+      completed: parsed.completed ?? 0,
+      accuracySum: parsed.accuracySum ?? 0,
       answered: parsed.answered ?? 0,
       correct: parsed.correct ?? 0,
       bestStreak: parsed.bestStreak ?? 0,
       bySubject: parsed.bySubject ?? {},
-      unlockedAchievements: parsed.unlockedAchievements ?? {},
+      unlockedAchievements: Array.isArray(parsed.unlockedAchievements) ? parsed.unlockedAchievements : [],
       activeDays: parsed.activeDays ?? [],
       dailyAnswered: parsed.dailyAnswered ?? {},
       perfectLessons: parsed.perfectLessons ?? 0,
@@ -192,6 +194,7 @@ function readProgress(){
       examPerfect: parsed.examPerfect ?? 0,
       mistakeSessions: parsed.mistakeSessions ?? 0,
       mistakePerfect: parsed.mistakePerfect ?? 0,
+      history: Array.isArray(parsed.history) ? parsed.history : [],
     }
   } catch {
     return defaultProgress
@@ -217,8 +220,51 @@ function App(){
   const [exam,setExam] = useState(false)
   const [learning,setLearning] = useState(null)
   const [result,setResult] = useState(null)
+  const [generating,setGenerating] = useState(false)
+  const [theme,setTheme] = useState({
+    accent: localStorage.getItem('blackboard-theme-accent') || '#8b35ff',
+    bg: localStorage.getItem('blackboard-theme-bg') || '#09090b',
+    card: localStorage.getItem('blackboard-theme-card') || '#0d0d10',
+    text: localStorage.getItem('blackboard-theme-text') || '#ffffff',
+    textSecondary: localStorage.getItem('blackboard-theme-text-secondary') || '#71717a',
+    border: localStorage.getItem('blackboard-theme-border') || '#27272a',
+  })
+
+  const applyTheme=(t)=>{
+    document.documentElement.style.setProperty('--theme-accent', t.accent)
+    document.documentElement.style.setProperty('--theme-accent-rgb', String(hexToRgb(t.accent)))
+    document.documentElement.style.setProperty('--theme-bg', t.bg)
+    document.documentElement.style.setProperty('--theme-card', t.card)
+    document.documentElement.style.setProperty('--theme-text', t.text)
+    document.documentElement.style.setProperty('--theme-text-secondary', t.textSecondary)
+    document.documentElement.style.setProperty('--theme-border', t.border)
+    document.documentElement.style.setProperty('--accent', t.accent)
+  }
+
+  const hexToRgb=(hex)=>{
+    const r=parseInt(hex.slice(1,3),16)
+    const g=parseInt(hex.slice(3,5),16)
+    const b=parseInt(hex.slice(5,7),16)
+    return `${r}, ${g}, ${b}`
+  }
+
+  const resetTheme=()=>{
+    const def={accent:'#8b35ff',bg:'#09090b',card:'#0d0d10',text:'#ffffff',textSecondary:'#71717a',border:'#27272a'}
+    setTheme(def)
+  }
 
   useEffect(()=>saveProgress(progress),[progress])
+  useEffect(()=>{
+    applyTheme(theme)
+  },[theme])
+  useEffect(()=>{
+    localStorage.setItem('blackboard-theme-accent',theme.accent)
+    localStorage.setItem('blackboard-theme-bg',theme.bg)
+    localStorage.setItem('blackboard-theme-card',theme.card)
+    localStorage.setItem('blackboard-theme-text',theme.text)
+    localStorage.setItem('blackboard-theme-text-secondary',theme.textSecondary)
+    localStorage.setItem('blackboard-theme-border',theme.border)
+  },[theme])
   useEffect(()=>{
     const saved=localStorage.getItem('blackboard-accent')||'#8b35ff'
     applyAccent(saved)
@@ -226,7 +272,7 @@ function App(){
 
   const navigate=(next)=>{ setPage(next); setMobileOpen(false); window.scrollTo({top:0,behavior:'smooth'}) }
 
-  const chooseSubject=(subject)=>{ setSelectedSubject(subject); setSelectedTheme(subject.themes[0]); navigate('theme') }
+  const chooseSubject=(subject)=>{ setSelectedSubject(subject); setSelectedTheme(subject.themes[0]||{name:'Обрати тему',description:'',material:'',concepts:[],example:''}); navigate('theme') }
   const completeLesson=(stats)=>{
     setProgress(prev=>{
       const correct = stats.accuracy === 100 ? stats.total : Math.round(stats.total * stats.accuracy / 100)
@@ -264,7 +310,7 @@ function App(){
       const nextCompleted = (prev.completed || 0) + 1
       const nextTotalPoints = (prev.totalPoints || 0) + points
       const completedDistinct = Object.keys(newBySubject).length
-      const achievements = [...(prev.achievements || [])]
+      const achievements = [...(prev.unlockedAchievements || [])]
       const add = (name) => { if (!achievements.includes(name)) achievements.push(name) }
       if (nextCompleted >= 1) add('Перший крок')
       if (stats.accuracy === 100) add('Відмінник')
@@ -307,15 +353,15 @@ function App(){
       <main className="pt-[72px] md:pl-[230px] min-h-screen">
         {page==='home' && <Home navigate={navigate} progress={progress}/>}
         {page==='subjects' && <Subjects chooseSubject={chooseSubject}/>}
-        {page==='theme' && selectedSubject && <ThemePage subject={selectedSubject} selectedTheme={selectedTheme} setSelectedTheme={setSelectedTheme} difficulty={difficulty} setDifficulty={setDifficulty} questionCount={questionCount} setQuestionCount={setQuestionCount} mix={mix} setMix={setMix} exam={exam} setExam={setExam} start={()=>startLearning({selectedSubject,selectedTheme,difficulty,questionCount,mix,exam,setLearning,navigate})}/>}
+        {page==='theme' && selectedSubject && <ThemePage subject={selectedSubject} selectedTheme={selectedTheme} setSelectedTheme={setSelectedTheme} difficulty={difficulty} setDifficulty={setDifficulty} questionCount={questionCount} setQuestionCount={setQuestionCount} mix={mix} setMix={setMix} exam={exam} setExam={setExam} generating={generating} setGenerating={setGenerating} start={async()=>{setGenerating(true);try{await startLearning({selectedSubject,selectedTheme,difficulty,questionCount,mix,exam,setLearning,navigate})}finally{setGenerating(false)}}}/>}
         {page==='learning' && learning && <LearningPage learning={learning} navigate={navigate} setResult={setResult} completeLesson={completeLesson}/>}
-        {page==='results' && result && <ResultsPage result={result} navigate={navigate} repeat={()=>startLearning({selectedSubject:result.subject,selectedTheme:result.theme,difficulty:result.difficulty,questionCount:result.questionCount,mix:result.mix,setLearning,navigate})} selectedSubject={selectedSubject}/>}
+        {page==='results' && result && <ResultsPage result={result} navigate={navigate} repeat={async()=>{await startLearning({selectedSubject:result.subject,selectedTheme:result.theme,difficulty:result.difficulty,questionCount:result.questionCount,mix:result.mix,setLearning,navigate})}} selectedSubject={selectedSubject}/>}
         {page==='chat' && <Chat subject={selectedSubject}/>}
         {page==='notes' && <NotesPage/>}
         {page==='voice' && <VoicePage subject={selectedSubject}/>}
         {page==='progress' && <ProgressPage progress={progress}/>}
       </main>
-      {settingsOpen && <SettingsModal close={()=>setSettingsOpen(false)}/>}
+      {settingsOpen && <SettingsModal close={()=>setSettingsOpen(false)} theme={theme} setTheme={setTheme} applyTheme={applyTheme} resetTheme={resetTheme}/>}
       {musicOpen && <MusicModal close={()=>setMusicOpen(false)}/>}
       {backgroundOpen && <BackgroundPicker close={()=>setBackgroundOpen(false)}/>}
     </div>
@@ -432,9 +478,10 @@ function Subjects({chooseSubject}){
   </div>
 }
 
-function ThemePage({subject,selectedTheme,setSelectedTheme,difficulty,setDifficulty,questionCount,setQuestionCount,mix,setMix,exam,setExam,start}){
+function ThemePage({subject,selectedTheme,setSelectedTheme,difficulty,setDifficulty,questionCount,setQuestionCount,mix,setMix,exam,setExam,generating,setGenerating,start}){
   const Icon=icons[subject.icon]
   const [customTopic,setCustomTopic]=useState('')
+  const btnClass=generating?'mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zinc-800 text-zinc-500 cursor-not-allowed':'mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 font-semibold hover:bg-violet-500'
   return <div className="theme-page fade-in mx-auto max-w-[1100px] px-4 pb-16 pt-8 md:px-8 md:pt-10">
     <button onClick={()=>history.back()} className="mb-6 text-sm text-zinc-500 hover:text-white">← Назад до предметів</button>
     <div className="mb-8 flex items-center gap-4"><div className="grid h-14 w-14 place-items-center rounded-2xl bg-violet-500/10 text-violet-400"><Icon size={27}/></div><div><p className="text-xs text-zinc-500">Предмет</p><h1 className="text-3xl font-bold">{subject.name}</h1></div></div>
@@ -446,19 +493,85 @@ function ThemePage({subject,selectedTheme,setSelectedTheme,difficulty,setDifficu
       <aside className="h-fit rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5">
         <h2 className="mb-5 font-semibold">Параметри заняття</h2>
         <div><p className="mb-2 text-xs text-zinc-500">Рівень складності</p><div className="grid grid-cols-3 gap-2">{['Легкий','Середній','Складний'].map(level=><button key={level} onClick={()=>setDifficulty(level)} className={`rounded-lg border py-2.5 text-xs ${difficulty===level?'border-violet-500/40 bg-violet-500/15 text-violet-300':'border-zinc-800 text-zinc-400'}`}>{level}</button>)}</div></div>
-        <div className="mt-5"><p className="mb-2 text-xs text-zinc-500">Кількість запитань</p><div className="grid grid-cols-3 gap-2">{[3,5,10].map(count=><button key={count} onClick={()=>setQuestionCount(count)} className={`rounded-lg border py-2.5 text-sm ${questionCount===count?'border-violet-500/40 bg-violet-500/15 text-violet-300':'border-zinc-800 text-zinc-400'}`}>{count}</button>)}</div></div>
+        <div className="mt-5"><p className="mb-2 text-xs text-zinc-500">Кількість запитань</p><div className="grid grid-cols-4 gap-2">{[5,10,15,20].map(count=><button key={count} onClick={()=>setQuestionCount(count)} className={`rounded-lg border py-2.5 text-xs ${questionCount===count?'border-violet-500/40 bg-violet-500/15 text-violet-300':'border-zinc-800 text-zinc-400'}`}>{count}</button>)}</div></div>
         <button onClick={()=>setExam(!exam)} className={`mt-5 flex w-full items-center justify-between rounded-xl border p-3 text-sm ${exam?'border-red-500/40 bg-red-500/[.08] text-red-300':'border-zinc-800 text-zinc-400'}`}><span className="flex items-center gap-2"><Timer size={16}/>Екзаменаційний режим</span><span className={`h-5 w-9 rounded-full p-0.5 ${exam?'bg-red-500':'bg-zinc-700'}`}><span className={`block h-4 w-4 rounded-full bg-white transition ${exam?'translate-x-4':'translate-x-0'}`}/></span></button>
-        <button onClick={start} className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 font-semibold hover:bg-violet-500"><Play size={17} fill="currentColor"/>Розпочати навчання</button>
+        <button onClick={start} className={btnClass} disabled={generating}><Play size={17} fill="currentColor"/>{generating?'Генеруємо...':'Розпочати навчання'}</button>
       </aside>
     </div>
   </div>
 }
 
-function startLearning({selectedSubject,selectedTheme,difficulty,questionCount,mix,exam=false,setLearning,navigate}){
+function getApiConfig(){
+  const key=localStorage.getItem('openrouter-key')||''
+  const model=localStorage.getItem('openrouter-model')||'openrouter/free'
+  return {key,model}
+}
+
+async function generateQuestionsAI({subject,theme,difficulty,count,key,model}){
+  const prompt=`Згенеруй рівно ${count} унікальних запитань для опитування з предмета "${subject.name}", тема: "${theme.name}", рівень складності: "${difficulty}".\nМатеріал теми: ${theme.material}\nКлючові поняття: ${theme.concepts.join(', ')}\nПриклад: ${theme.example}\n\nВимоги до складності:\n- Легкий: базові знання, прості запитання, зрозумілі формулювання (наприклад: «Який результат 25% від 80?»).\n- Середній: розуміння матеріалу, застосування знань, логічні завдання (наприклад: «Розв'яжіть: 3x − 6 = 9»).\n- Важкий: поглиблені знання, аналіз, порівняння, складніші завдання, що вимагають кількох кроків розв'язання.\n\nФормат відповіді: валідний JSON масив без додаткового тексту.\nКожен елемент: ["текст запитання", ["варіант1","варіант2","варіант3","варіант4"], "правильна відповідь", "пояснення"]\nУсі варіанти повинні бути різними. Запитання не повинні повторюватись.\nМова: українська. Поверни тільки JSON масив з рівно ${count} елементами.`
+  const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json',Authorization:`Bearer ${key}`},
+    body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.7})
+  })
+  if(!r.ok) throw new Error('API status '+r.status)
+  const data=await r.json()
+  const content=data.choices?.[0]?.message?.content||''
+  const jsonStart=content.indexOf('[')
+  const jsonEnd=content.lastIndexOf(']')
+  if(jsonStart<0||jsonEnd<0) throw new Error('No JSON in response')
+  const parsed=JSON.parse(content.slice(jsonStart,jsonEnd+1))
+  if(!Array.isArray(parsed)) throw new Error('Response is not an array')
+  return parsed
+}
+
+function shuffleBank(bank){
+  return [...bank].sort(()=>Math.random()-0.5)
+}
+
+function deduplicateQuestions(questions){
+  const seen=new Set()
+  return questions.filter(q=>{
+    const key=String(q[0]||'').toLowerCase().trim()
+    if(!key||seen.has(key))return false
+    seen.add(key)
+    return true
+  })
+}
+
+async function startLearning({selectedSubject,selectedTheme,difficulty,questionCount,mix,exam=false,setLearning,navigate}){
   const bank=questionBank[selectedSubject.id]||questionBank.math
-  const adjustedBank = questionCount > bank.length ? [...bank, ...bank.map((q)=>[q[0],q[1],q[2],`Повторимо тему: ${q[3]} Відповідь: ${q[2]}.`])] : bank
-  const selected=adjustedBank.slice(0,questionCount)
-  setLearning({subject:selectedSubject,theme:mix?{name:'Навчальний мікс',description:'Комбіноване повторення тем предмета.',material:selectedTheme.material,concepts:selectedTheme.concepts,example:selectedTheme.example}:selectedTheme,difficulty,questionCount,mix,exam,questions:selected})
+  const theme=selectedTheme||{name:'Навчальна тема',description:'',material:'',concepts:[],example:''}
+  let selected=null
+  const {key,model}=getApiConfig()
+  if(key.trim()){
+    try{
+      const generated=await generateQuestionsAI({subject:selectedSubject,theme,difficulty,count:questionCount,key,model})
+      if(Array.isArray(generated)&&generated.length>0){
+        selected=deduplicateQuestions(generated).slice(0,questionCount)
+      }
+    }catch{
+      selected=null
+    }
+  }
+  if(!selected||selected.length===0){
+    selected=shuffleBank(bank).slice(0,questionCount)
+  }
+  const usedTexts=new Set(selected.map(q=>String(q[0]||'').toLowerCase().trim()))
+  while(selected.length<questionCount){
+    const extra=shuffleBank(bank).filter(q=>{
+      const k=String(q[0]||'').toLowerCase().trim()
+      return k&&!usedTexts.has(k)
+    }).slice(0,questionCount-selected.length)
+    if(extra.length===0) break
+    extra.forEach(q=>{const k=String(q[0]||'').toLowerCase().trim();usedTexts.add(k)})
+    selected.push(...extra)
+  }
+  selected=selected.slice(0,questionCount)
+  if(selected.length===0){
+    selected=shuffleBank(bank).slice(0,Math.min(questionCount,bank.length))
+  }
+  setLearning({subject:selectedSubject,theme:mix?{name:'Навчальний мікс',description:'Комбіноване повторення тем предмета.',material:theme.material,concepts:theme.concepts,example:theme.example}:theme,difficulty,questionCount:questionCount,mix,exam,questions:selected})
   navigate('learning')
 }
 
@@ -473,17 +586,13 @@ function LearningPage({learning,navigate,setResult,completeLesson}){
   const choose=(answer)=>{if(answered)return;setSelected(answer);if(answer===q[2])setPoints(p=>p+10)}
   const next=()=>{
     if(index+1>=learning.questions.length){
-      let correctAnswers=0
-      const allAnswers=window.__lessonAnswers||[]
-      const lastWasCorrect=selected===q[2]
-      correctAnswers=allAnswers.filter(Boolean).length+(lastWasCorrect?1:0)
+      const correctAnswers=Math.round(points/10)
       const accuracy=Math.round(correctAnswers/learning.questions.length*100)
       const result={subject:learning.subject,theme:learning.theme,difficulty:learning.difficulty,questionCount:learning.questionCount,mix:learning.mix,total:learning.questions.length,correct:correctAnswers,accuracy,points:correctAnswers*10}
       completeLesson({subjectId:learning.subject.id,subjectName:learning.subject.name,accuracy,points:correctAnswers*10})
       setResult(result); navigate('results')
-    }else{window.__lessonAnswers=[...(window.__lessonAnswers||[]),selected===q[2]];setIndex(i=>i+1);setSelected(null)}
+    }else{setIndex(i=>i+1);setSelected(null)}
   }
-  useEffect(()=>{window.__lessonAnswers=[];return()=>{delete window.__lessonAnswers}},[])
   const time=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`
   const progress=((index+(answered?1:0))/learning.questions.length)*100
   
@@ -504,7 +613,7 @@ function LearningPage({learning,navigate,setResult,completeLesson}){
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5 md:p-7">
         <div className="mb-5 flex items-center justify-between"><span className="text-xs text-zinc-500">Запитання {index+1} з {learning.questions.length}</span><span className="rounded-full border border-zinc-800 px-2 py-1 text-[10px] text-zinc-500">{learning.difficulty}</span></div>
         <h2 className="text-lg font-bold leading-7 md:text-xl">{q[0]}</h2>
-        <div className="mt-6 space-y-3">{q[1].map((answer,i)=>renderAnswerButton(answer,i,q[2],answered,selected,choose))}</div>
+        <div className="mt-6 space-y-3">{q[1].map((answer,i)=>renderAnswer(answer,i))}</div>
         {answered&&<div className={`mt-5 rounded-xl border p-4 ${selected===q[2]?'border-emerald-500/20 bg-emerald-500/[.07]':'border-violet-500/20 bg-violet-500/[.07]'}`}><div className="flex items-center gap-2 text-sm font-semibold">{selected===q[2]?<><Check size={17} className="text-emerald-400"/>Правильно!</>:<><AlertCircle size={17} className="text-violet-400"/>Пояснення AI-наставника</>}</div><p className="mt-2 text-sm leading-6 text-zinc-400">{q[3]}</p><button onClick={next} className="mt-4 flex h-11 items-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-semibold hover:bg-violet-500">{index+1===learning.questions.length?'Показати результат':'Наступне запитання'}<ChevronRight size={16}/></button></div>}
       </section>
     </div>
@@ -596,11 +705,11 @@ function ProgressPage({progress}){
       ['Накопичено балів',<CountUp key="points" value={progress.totalPoints||0}/>,Trophy],
       ['Завершено занять',<CountUp key="completed" value={progress.completed||0}/>,GraduationCap],
       ['Середня точність',<CountUp key="average" value={average} suffix="%"/>,Target],
-      ['Досягнення',<CountUp key="achievements" value={(progress.achievements||[]).length}/>,Award],
+      ['Досягнення',<CountUp key="achievements" value={(progress.unlockedAchievements||[]).length}/>,Award],
       ['Стрика днів', <CountUp key="streak" value={streak}/>,Calendar],
     ].map(([label,value,Icon])=><div key={label} className="stat-card rounded-2xl border border-zinc-800 bg-zinc-900/55 p-4 md:p-5"><Icon size={20} className="mb-4 text-violet-400"/><div className="text-2xl font-bold">{value}</div><div className="mt-1 text-xs text-zinc-500">{label}</div></div>)}</div>
     <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_330px]"><section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Прогрес за предметами</h2><div className="space-y-4">{subjects.map(subject=>{const stat=progress.bySubject?.[subject.id];const Icon=icons[subject.icon];return stat?<div key={subject.id} className="grid grid-cols-[40px_1fr_auto] items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-lg bg-violet-500/10 text-violet-400"><Icon size={18}/></div><div><div className="mb-2 flex justify-between text-sm"><span>{subject.name}</span><span className="text-zinc-500">{stat?.accuracy?.toFixed(0)||'0'}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-zinc-800"><div className="h-full bg-violet-500" style={{width:`${stat?.accuracy?.toFixed(0)||0}%`}}/></div></div><span className="text-xs text-zinc-500">{stat?.completed||0} зан.</span></div>:null})}{!Object.keys(progress.bySubject||{}).length&&<div className="py-8 text-center text-sm text-zinc-500">Пройдіть перше заняття, щоб побачити прогрес.</div>}</div></section>
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Досягнення</h2><div className="space-y-3">{achievementData.map(([name,desc,Icon])=>{const got=(progress.achievements||[]).includes(name);return <div key={name} className={`flex items-center gap-3 rounded-xl border p-3 ${got?'border-violet-500/30 bg-violet-500/[.08]':'border-zinc-800 opacity-50'}`}><div className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800"><Icon size={17} className={got?'text-violet-400':'text-zinc-500'}/></div><div><div className="text-sm font-semibold">{name}</div><div className="mt-0.5 text-xs text-zinc-500">{desc}</div></div>{got&&<Check size={16} className="ml-auto text-emerald-400"/>}</div>})}</div></section></div>
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Досягнення</h2><div className="space-y-3">{achievementData.map(([name,desc,Icon])=>{const got=(progress.unlockedAchievements||[]).includes(name);return <div key={name} className={`flex items-center gap-3 rounded-xl border p-3 ${got?'border-violet-500/30 bg-violet-500/[.08]':'border-zinc-800 opacity-50'}`}><div className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800"><Icon size={17} className={got?'text-violet-400':'text-zinc-500'}/></div><div><div className="text-sm font-semibold">{name}</div><div className="mt-0.5 text-xs text-zinc-500">{desc}</div></div>{got&&<Check size={16} className="ml-auto text-emerald-400"/>}</div>})}</div></section></div>
     <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><h2 className="mb-5 font-semibold">Останні заняття</h2>{progress.history?.length?<div className="space-y-2">{progress.history.slice(0,6).map((h,i)=><div key={i} className="flex items-center gap-3 rounded-xl border border-zinc-800/70 px-3 py-3"><div className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800 text-violet-400"><BookOpen size={16}/></div><div className="min-w-0 flex-1"><div className="truncate text-sm font-semibold">{h.subjectName||h.subjectId}</div><div className="mt-1 text-xs text-zinc-500">{h.theme?.name||'Навчання'} · {new Date(h.date).toLocaleDateString('uk-UA')}</div></div><div className="text-right"><div className="text-sm font-semibold">{h.accuracy}%</div><div className="text-xs text-zinc-500">+{h.points}</div></div></div>)}</div>:<div className="py-8 text-center text-sm text-zinc-500">Історія занять порожня.</div>}</section>
   </div>
 }
@@ -888,10 +997,13 @@ function BackgroundPicker({close}) {
   </div>
 }
 
-function SettingsModal({close}) {
+function SettingsModal({close,theme,setTheme,applyTheme,resetTheme}) {
   const [apiKey,setApiKey]=useState(localStorage.getItem('openrouter-key')||'')
   const [model,setModel]=useState(localStorage.getItem('openrouter-model')||'openrouter/free')
   const [checkStatus,setCheckStatus]=useState(null)
+  const [eyeOpen,setEyeOpen]=useState(false)
+
+  const toggleEye=()=>setEyeOpen(!eyeOpen)
 
   const freeModels=[
     'openrouter/free',
@@ -922,19 +1034,53 @@ function SettingsModal({close}) {
   const statusText=checkStatus==='saved'?'Збережено':checkStatus==='ok'?'Підключення працює':checkStatus==='fail'?'Помилка підключення':checkStatus==='empty'?'Введіть ключ':null
   const statusColor=checkStatus==='saved'||checkStatus==='ok'?'text-emerald-400':checkStatus==='fail'||checkStatus==='empty'?'text-red-400':'text-violet-400'
 
+  const themeFields=[
+    {key:'accent',label:'Акцентний колір',color:'#8b35ff'},
+    {key:'bg',label:'Колір фону',color:'#09090b'},
+    {key:'card',label:'Колір карток',color:'#0d0d10'},
+    {key:'text',label:'Колір тексту',color:'#ffffff'},
+    {key:'textSecondary',label:'Колір другорядного тексту',color:'#71717a'},
+    {key:'border',label:'Колір рамок',color:'#27272a'},
+  ]
+
+  const presetColors={
+    violet:'#8b35ff',
+    red:'#ef4444',
+    emerald:'#10b981',
+    amber:'#f59e0b',
+    blue:'#3b82f6',
+    purple:'#a855f7',
+  }
+
   return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&close()}>
     <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#18181b] p-6 shadow-2xl">
       <h2 className="mb-4 text-lg font-bold">Налаштування</h2>
 
-      <div className="space-y-4">
-        <label className="flex items-center justify-between text-sm"><span className="text-zinc-400">Акцентний колір</span><button className="h-8 w-8 rounded-full border border-violet-500" style={{backgroundColor:'#8b35ff'}}></button></label>
+      <div className="mt-6 pt-4 border-t border-zinc-800 space-y-3">
+        <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Кольорова тема</h3>
+        <div className="space-y-3">
+          {themeFields.map(f=>(
+            <div key={f.key} className="flex items-center justify-between gap-3">
+              <label className="flex flex-col gap-1 text-sm w-48">
+                <span className="text-sm text-zinc-400">{f.label}</span>
+              </label>
+              <span className="h-7 w-7 rounded-full border border-zinc-800" style={{backgroundColor:presetColors[f.key]}}></span>
+            </div>
+          ))}
+          <button onClick={resetTheme} className="h-10 w-full rounded-lg border border-zinc-700 text-sm text-zinc-400 hover:border-zinc-500 hover:text-white">Скинути до стандартної теми</button>
+
+          <button onClick={resetTheme} className="h-10 w-full rounded-lg border border-zinc-700 text-sm text-zinc-400 hover:border-zinc-500 hover:text-white">Скинути до стандартної теми</button>
+        </div>
       </div>
 
       <div className="mt-6 pt-4 border-t border-zinc-800 space-y-3">
         <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">AI-підключення (OpenRouter)</h3>
 
         <div className="space-y-2">
-          <label className="flex flex-col gap-1 text-sm"><span className="text-zinc-400">API ключ</span><input value={apiKey} onChange={e=>setApiKey(e.target.value)} type="password" placeholder="sk-or-..." className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 outline-none focus:border-violet-500/60"/></label>
+          <div className="relative">
+            <label className="flex flex-col gap-1 text-sm"><span className="text-zinc-400">API ключ</span></label>
+            <input value={apiKey} onChange={e=>setApiKey(e.target.value)} type={eyeOpen?'text':'password'} placeholder="sk-or-..." className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-3 pr-10 outline-none focus:border-violet-500/60"/><button onClick={toggleEye} className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-violet-400 flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95">{eyeOpen?<EyeOff size={16} className="transition-all duration-200"/>:<Eye size={16} className="transition-all duration-200"/>}</button>
+          </div>
           <label className="flex flex-col gap-1 text-sm"><span className="text-zinc-400">Модель (тільки безкоштовні)</span><select value={model} onChange={e=>setModel(e.target.value)} className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 outline-none focus:border-violet-500/60">{freeModels.map(m=><option key={m} value={m}>{m}</option>)}</select></label>
           <div className="flex gap-2">
             <button onClick={check} disabled={!apiKey.trim()} className={`flex-1 h-10 rounded-xl border px-3 text-sm font-medium transition ${checkStatus==='checking'?'opacity-50':'border-zinc-700 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-900'}`}>{checkStatus==='checking'?'Перевірюю...':'Перевірити'}</button>
