@@ -75,6 +75,83 @@ const subjects = [
   ]},
 ]
 
+const questionBank={
+  math:[
+    ['Який результат 25% від 80?',['15','20','25','30'],'20','25% від 80 дорівнює 0,25 · 80 = 20.'],
+    ['Розв\'яжіть: 3x − 6 = 9',['x=3','x=5','x=6','x=7'],'x=5','3x = 15, тому x = 5.'],
+    ['Що таке чисельник у дроби?',['Число нижче лінії','Число вище лінії','Ціле число','Від\'ємне число'],'Число вище лінії','Чисельник — це число вище дробової лінії.'],
+    ['Скільки буде 15 + 27?',['32','42','52','62'],'42','15 + 27 = 42.'],
+    ['Який wynik 7 · 8?',['54','56','58','64'],'56','7 · 8 = 56.'],
+    ['Скільки кутів у прямокутнику?',['2','3','4','5'],'4','У прямокутнику чотири прямокутні кути.'],
+    ['Скільки буде 100 − 37?',['53','63','73','83'],'63','100 − 37 = 63.'],
+    ['Яке число є простим?',['4','6','7','9'],'7','Просте число ділиться лише на 1 і на себе.'],
+  ],
+  history:[
+    ['Хто очолював Національно-визвольну війну?',['Ярослав Мудрий','Богдан Хмельницький','Владимир Мономах','Данило Галицький'],'Богдан Хмельницький','Богдан Хмельницький очолював Національно-визвольну війну中期-XVII ст.'],
+    ['Який кодекс законів прийнятий за Ярослава Мудрого?',['Руська правда','Сударинец','Правда Ярослава','Закон УРС'],'Руська правда','«Руська правда» — судові установи Києвої Русі.'],
+    ['Коли існувала Київська Русь?',['IX—XIII ст.','V—VIII ст.','XIV—XVI ст.','XVII—XVIII ст.'],'IX—XIII ст.','Київська Русь існувала зIX по XIII століття.'],
+    ['Хто першим князем Києва?',['Олег','Ігор','Рюрик','Владимир'],'Олег','Олег вважається засновником Києвої Русі.'],
+    ['Де була Запорозька Січ?',['На Дніпрі','На Дунаї','На Дністрі','На Дoncée'],'На Дніпрі','Запорозька Січ знаходилася на Дніпрі.'],
+  ],
+  language:[
+    ['Яка частина мови є іменник?',['Самостійна','Службова','Виняткова'],'Самостійна','Іменник — самостійна частина мови.'],
+    ['Яке дієслово у словосполученні «читати книгу»?',['читати','книгу','у'],'читати','Дієслово виражає дію — читати.'],
+    ['Що таке прийменник?',['Службова частина мови','Самостійна частина мови','Виняток'],'Службова частина мови','Прийменник — службова частина мови.'],
+    ['Скільки голосних у українській абетці?',['6','8','10','12'],'6','У українській мові 6 голосних: а, е, и, і, о, у, ю, я (зазвичай рахують 6 основних).'],
+  ],
+  literature:[
+    ['Хто автор «Кобзаря»?',['Іван Франко','Тарас Шевченко','Леся Українка','Михайло Коцюбинський'],'Тарас Шевченко','«Кобзар» — збірка віршів Тараса Шевченка.'],
+    ['Який жанр твіру «Заповіт»?',['Поема','Вірш','Повість','Пьеса'],'Вірш','«Заповіт» — ліричний вірш Шевченка.'],
+    ['Що таке фабула казки?',['Сюжет','Персонаж','Мораль'],'Сюжет','Фабула — це подія, база сюжету казки.'],
+  ],
+  english:[
+    ['Перекладіть: She reads a book every evening.',['Вона читає книгу щовечора','Вона читала книгу','Вона прочитає книгу'],'Вона читає книгу щовечора','Present Simple — регулярна дія.'],
+    ['Яка форма дієслова у 3 однині Present Simple?',['-s/-es','-ing','-ed'],'-s/-es','До дієслова додається -s або -es.'],
+    ['Перекладіть: I am studying English now.',['Я вивчаю англій	current зараз','Я вичив англійську','Я буду вивчати'],'Я вивчаю англійську зараз','Present Continuous — дія зараз.'],
+  ],
+  physics:[
+    ['Яка формула швидкості?',['v=s/t','v=t/s','s=v/t'],'v=s/t','Швидкість = шлях / час.'],
+    ['Яка одиниця вимірювання сили?',['Ньютон','Джоуль','Ватт'],'Ньютон','Одиниця сили — ньютон (Н).'],
+    ['Яка вага тіла масою 5 кг?',['5 Н','50 Н','500 Н'],'50 Н','Вага = мса · g = 5 · 10 = 50 Н.'],
+  ],
+  chemistry:[
+    ['Який символ водню?',['H','O','C'],'H','Водень позначається символом H.'],
+    ['Який атомний номер водню?',['1','2','8'],'1','Водень має атомний номер 1.'],
+    ['Яка формула води?',['H₂O','CO₂','O₂'],'H₂O','Вода має формулу H₂O.'],
+  ],
+  biology:[
+    ['Що таке клітина?',['Основна одиниця життя','Тип тканини','Орган'],'Основна одиниця життя','Клітина — структурально-функційна одиниця життя.'],
+    ['Де знаходиться генетична інформація?',['У ядрі','У цитоплазмі','В мембрані'],'У ядрі','Генетична інформація міститься в ядрі клітини.'],
+    ['Хто такі продуценти в екосистемі?',['Рослини','Тварини','Гриби'],'Рослини','Рослини є продуцентами (виробниками органіки).'],
+  ],
+  geography:[
+    ['Де знаходиться Київ?',['На Дніпрі','На Дунаї','На Дністрі'],'На Дніпрі','Київ розташований на березі Дніпра.'],
+    ['Що таке екватор?',['Нульовий паралель','Нульовий меридіан','Полюс'],'Нульовий паралель','Екватор — нульовий географічний паралель.'],
+    ['Який клімат у Києві?',['Помірний','\t\t\t\tТропічний','\t\t\t\tАрктичний'],'Помірний','У Києві помірний клімат.'],
+  ],
+  informatics:[
+    ['Що таке алгоритм?',['Послідовність команд','Тип даних','Мова програмування'],'Послідовність команд','Алгоритм — послідовність кроків для розв\'язання задачі.'],
+    ['Які цифри у двійковій системі?',['0 і 1','0–9','0–7'],'0 і 1','Двійкова система використовує цифри 0 і 1.'],
+    ['Що таке біт?',['Одиниця інформації','Тип процесора','Мова'],'Одиниця інформації','Біт — найменша одиниця інформації.'],
+  ],
+  world:[
+    ['Де виникли перші цивілізації?',['Бля річок','У горах','На островах'],'Бля річок','Перші цивілізації виникли біля великих річок.'],
+    ['Що таке клинопис?',['Система письма','Тип оружии','Стиль'],'Система письма','Клинопис — система письма Месопотамії.'],
+  ],
+  civics:[
+    ['Що таке demokratiя?',['Влада народу','Влада одного','Влада війська'],'Влада народу','Демократія — влада народу.'],
+    ['Що таке вибори?',['Вибір представників','Заборона','Наказ'],'Вибір представників','Вибори — спосіб народу обирати владу.'],
+  ],
+  foreign:[
+    ['Хто такий Геракл?',['Грецький герой','Римський імператор','Єгипетський фараон'],'Грецький герой','Геракл — герой грецьких міфів.'],
+    ['Що таке мораль казки?',['Навчання','Персонаж','Дію'],'Навчання','Мораль — поука, яку дає казка.'],
+  ],
+  astronomy:[
+    ['Яка третя планета від Сонця?',['Земля','Марс','Венера'],'Земля','Земля — третя планета Сонячної системи.'],
+    ['До якої класи належить Сонце?',['Жовтий карлик','\t\t\t\tЧервоний гігант','\t\t\t\tБілий карлик'],'Жовтий карлик','Сонце — жовтий карлик головної послідовності.'],
+  ],
+}
+
 const defaultProgress = {
   totalPoints:0, lessonsCompleted:0, answered:0, correct:0,
   bestStreak:0, bySubject:{}, unlockedAchievements:{},
@@ -812,10 +889,61 @@ function BackgroundPicker({close}) {
 }
 
 function SettingsModal({close}) {
+  const [apiKey,setApiKey]=useState(localStorage.getItem('openrouter-key')||'')
+  const [model,setModel]=useState(localStorage.getItem('openrouter-model')||'openrouter/free')
+  const [checkStatus,setCheckStatus]=useState(null)
+
+  const freeModels=[
+    'openrouter/free',
+    'mistralai/mistral-7b-instruct:free',
+    'meta-llama/llama-3.1-8b-instruct:free',
+    'google/gemma-2-9b-it:free',
+    'microsoft/phi-3-mini-128k-instruct:free',
+    'nousresearch/nous-capybara-7b:free',
+  ]
+
+  const save=()=>{
+    localStorage.setItem('openrouter-key',apiKey)
+    localStorage.setItem('openrouter-model',model)
+    setCheckStatus('saved')
+    setTimeout(()=>setCheckStatus(null),2000)
+  }
+
+  const check=async()=>{
+    if(!apiKey.trim()){setCheckStatus('empty');setTimeout(()=>setCheckStatus(null),2000);return}
+    setCheckStatus('checking')
+    try{
+      const r=await fetch('https://openrouter.ai/api/v1/models',{headers:{Authorization:`Bearer ${apiKey}`}})
+      if(r.ok){setCheckStatus('ok');setTimeout(()=>setCheckStatus(null),2000)}
+      else setCheckStatus('fail')
+    }catch{setCheckStatus('fail');setTimeout(()=>setCheckStatus(null),2000)}
+  }
+
+  const statusText=checkStatus==='saved'?'Збережено':checkStatus==='ok'?'Підключення працює':checkStatus==='fail'?'Помилка підключення':checkStatus==='empty'?'Введіть ключ':null
+  const statusColor=checkStatus==='saved'||checkStatus==='ok'?'text-emerald-400':checkStatus==='fail'||checkStatus==='empty'?'text-red-400':'text-violet-400'
+
   return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&close()}>
     <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#18181b] p-6 shadow-2xl">
       <h2 className="mb-4 text-lg font-bold">Налаштування</h2>
-      <div className="space-y-4"><label className="flex items-center justify-between text-sm"><span className="text-zinc-400">Акцентний колір</span><button className="h-8 w-8 rounded-full border border-violet-500" style={{backgroundColor:'#8b35ff'}}></button></label></div>
+
+      <div className="space-y-4">
+        <label className="flex items-center justify-between text-sm"><span className="text-zinc-400">Акцентний колір</span><button className="h-8 w-8 rounded-full border border-violet-500" style={{backgroundColor:'#8b35ff'}}></button></label>
+      </div>
+
+      <div className="mt-6 pt-4 border-t border-zinc-800 space-y-3">
+        <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">AI-підключення (OpenRouter)</h3>
+
+        <div className="space-y-2">
+          <label className="flex flex-col gap-1 text-sm"><span className="text-zinc-400">API ключ</span><input value={apiKey} onChange={e=>setApiKey(e.target.value)} type="password" placeholder="sk-or-..." className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 outline-none focus:border-violet-500/60"/></label>
+          <label className="flex flex-col gap-1 text-sm"><span className="text-zinc-400">Модель (тільки безкоштовні)</span><select value={model} onChange={e=>setModel(e.target.value)} className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 outline-none focus:border-violet-500/60">{freeModels.map(m=><option key={m} value={m}>{m}</option>)}</select></label>
+          <div className="flex gap-2">
+            <button onClick={check} disabled={!apiKey.trim()} className={`flex-1 h-10 rounded-xl border px-3 text-sm font-medium transition ${checkStatus==='checking'?'opacity-50':'border-zinc-700 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-900'}`}>{checkStatus==='checking'?'Перевірюю...':'Перевірити'}</button>
+            <button onClick={save} className="h-10 rounded-xl bg-violet-600 px-4 text-sm font-semibold hover:bg-violet-500 disabled:opacity-50">Зберегти</button>
+          </div>
+          {statusText&&<div className={`text-xs ${statusColor}`}>{statusText}</div>}
+        </div>
+      </div>
+
       <div className="mt-4 flex justify-end gap-2"><button onClick={close} className="h-10 rounded-lg border border-zinc-700 px-4 text-sm">Закрити</button></div>
     </div>
   </div>
