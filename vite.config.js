@@ -124,13 +124,7 @@ function createArchiveStreamPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react({ jsxRuntime: 'automatic' }), tailwindcss(), createAudiusStreamPlugin(), createArchiveStreamPlugin()],
-  optimizeDeps: {
-    esbuildOptions: {
-      jsx: 'automatic',
-      jsxImportSource: '@reactjs/user',
-    },
-  },
+  plugins: [react(), tailwindcss(), createAudiusStreamPlugin(), createArchiveStreamPlugin()],
   server: {
     proxy: {
       '/api/archive': {
