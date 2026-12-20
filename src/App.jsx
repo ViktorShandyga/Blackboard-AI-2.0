@@ -6,7 +6,8 @@ import {
   Sparkles, Target, Trophy, Users, X, Zap, Check, AlertCircle,
   RotateCcw, ShieldCheck, Send, Library, Landmark, Compass, FileText,
   Mic, MicOff, Music, Trash2, Plus, Flame, Pause, SkipBack, SkipForward,
-  Palette as PaletteIcon, Timer, Calculator as CalculatorIcon, Eye, EyeOff
+  Palette as PaletteIcon, Timer, Calculator as CalculatorIcon, Eye, EyeOff,
+  Repeat, Repeat1, Volume1, Volume2, VolumeX
 } from 'lucide-react'
 
 const icons = {
@@ -221,54 +222,58 @@ function App(){
   const [learning,setLearning] = useState(null)
   const [result,setResult] = useState(null)
   const [generating,setGenerating] = useState(false)
-  const [theme,setTheme] = useState({
-    accent: localStorage.getItem('blackboard-theme-accent') || '#8b35ff',
-    bg: localStorage.getItem('blackboard-theme-bg') || '#09090b',
-    card: localStorage.getItem('blackboard-theme-card') || '#0d0d10',
-    text: localStorage.getItem('blackboard-theme-text') || '#ffffff',
-    textSecondary: localStorage.getItem('blackboard-theme-text-secondary') || '#71717a',
-    border: localStorage.getItem('blackboard-theme-border') || '#27272a',
-  })
-
-  const applyTheme=(t)=>{
-    document.documentElement.style.setProperty('--theme-accent', t.accent)
-    document.documentElement.style.setProperty('--theme-accent-rgb', String(hexToRgb(t.accent)))
-    document.documentElement.style.setProperty('--theme-bg', t.bg)
-    document.documentElement.style.setProperty('--theme-card', t.card)
-    document.documentElement.style.setProperty('--theme-text', t.text)
-    document.documentElement.style.setProperty('--theme-text-secondary', t.textSecondary)
-    document.documentElement.style.setProperty('--theme-border', t.border)
-    document.documentElement.style.setProperty('--accent', t.accent)
-  }
-
+  const [themeName,setThemeName] = useState(()=>{const saved=localStorage.getItem('blackboard-theme')||'violet';const themeMap={'violet':'violet','blue':'blue','green':'green','red':'red','orange':'orange','cyan':'cyan'};return themeMap[saved]||'violet'})
+  const themeMap={'violet':'#8b35ff','blue':'#2563eb','green':'#10b981','red':'#ef4444','orange':'#f59e0b','cyan':'#06b6d4'}
+  const accentColor=themeMap[themeName]||'#8b35ff'
   const hexToRgb=(hex)=>{
-    const r=parseInt(hex.slice(1,3),16)
-    const g=parseInt(hex.slice(3,5),16)
-    const b=parseInt(hex.slice(5,7),16)
-    return `${r}, ${g}, ${b}`
+    const cleanHex = hex.replace('#', '')
+    if (cleanHex.length === 3) {
+      return `${parseInt(cleanHex[0] + cleanHex[0], 16)}, ${parseInt(cleanHex[1] + cleanHex[1], 16)}, ${parseInt(cleanHex[2] + cleanHex[2], 16)}`
+    }
+    if (cleanHex.length === 6) {
+      return `${parseInt(cleanHex.slice(0, 2), 16)}, ${parseInt(cleanHex.slice(2, 4), 16)}, ${parseInt(cleanHex.slice(4, 6), 16)}`
+    }
+    return '0, 0, 0'
   }
 
-  const resetTheme=()=>{
-    const def={accent:'#8b35ff',bg:'#09090b',card:'#0d0d10',text:'#ffffff',textSecondary:'#71717a',border:'#27272a'}
-    setTheme(def)
+  const applyTheme=()=>{
+    const html=document.documentElement
+    html.setAttribute('data-theme',themeName)
+    // Also set fallback CSS variables for backward compatibility
+    html.style.setProperty('--accent',accentColor)
+    html.style.setProperty('--accent-rgb',String(hexToRgb(accentColor)))
+    html.style.setProperty('--theme-accent',accentColor)
+    html.style.setProperty('--theme-bg',themeBg(themeName))
+    html.style.setProperty('--theme-card',themeCard(themeName))
+    html.style.setProperty('--theme-text',themeText(themeName))
+    html.style.setProperty('--theme-text-secondary',themeTextSecondary(themeName))
+    html.style.setProperty('--theme-border',themeBorder(themeName))
   }
 
-  useEffect(()=>saveProgress(progress),[progress])
-  useEffect(()=>{
-    applyTheme(theme)
-  },[theme])
-  useEffect(()=>{
-    localStorage.setItem('blackboard-theme-accent',theme.accent)
-    localStorage.setItem('blackboard-theme-bg',theme.bg)
-    localStorage.setItem('blackboard-theme-card',theme.card)
-    localStorage.setItem('blackboard-theme-text',theme.text)
-    localStorage.setItem('blackboard-theme-text-secondary',theme.textSecondary)
-    localStorage.setItem('blackboard-theme-border',theme.border)
-  },[theme])
-  useEffect(()=>{
-    const saved=localStorage.getItem('blackboard-accent')||'#8b35ff'
-    applyAccent(saved)
-  },[])
+  const themeBg=(name)=>{
+    const map={'violet':'#09090b','blue':'#0a0a12','green':'#052e16','red':'#1e1b1b','orange':'#222314','cyan':'#0c1e25'}
+    return map[name]||'#09090b'
+  }
+  const themeCard=(name)=>{
+    const map={'violet':'#0d0d10','blue':'#111827','green':'#064e3b','red':'#2f1f1f','orange':'#343015','cyan':'#0d2a35'}
+    return map[name]||'#0d0d10'
+  }
+  const themeText=(name)=>{
+    const map={'violet':'#ffffff','blue':'#f8fafc','green':'#ecfdf5','red':'#fecaca','orange':'#fdf4cc','cyan':'#e2f8ff'}
+    return map[name]||'#ffffff'
+  }
+  const themeTextSecondary=(name)=>{
+    const map={'violet':'#71717a','blue':'#94a3b8','green':'#6ee7b7','red':'#fca5a5','orange':'#eab308','cyan':'#67e8f9'}
+    return map[name]||'#71717a'
+  }
+  const themeBorder=(name)=>{
+    const map={'violet':'#27272a','blue':'#334155','green':'#14b8a6','red':'#dc2626','orange':'#d97706','cyan':'#0891b2'}
+    return map[name]||'#27272a'
+  }
+
+  useEffect(()=>{applyTheme()},[themeName])
+  useEffect(()=>{localStorage.setItem('blackboard-theme',themeName)},[themeName])
+  useEffect(()=>{saveProgress(progress)},[progress])
 
   const navigate=(next)=>{ setPage(next); setMobileOpen(false); window.scrollTo({top:0,behavior:'smooth'}) }
 
@@ -361,9 +366,9 @@ function App(){
         {page==='voice' && <VoicePage subject={selectedSubject}/>}
         {page==='progress' && <ProgressPage progress={progress}/>}
       </main>
-      {settingsOpen && <SettingsModal close={()=>setSettingsOpen(false)} theme={theme} setTheme={setTheme} applyTheme={applyTheme} resetTheme={resetTheme}/>}
-      {musicOpen && <MusicModal close={()=>setMusicOpen(false)}/>}
-      {backgroundOpen && <BackgroundPicker close={()=>setBackgroundOpen(false)}/>}
+      {settingsOpen && <SettingsModal close={()=>setSettingsOpen(false)} themeName={themeName} applyTheme={applyTheme} resetTheme={resetTheme}/>}
+      {musicOpen && <MusicPlayer close={()=>setMusicOpen(false)} isOpen={musicOpen}/>}
+      {backgroundOpen && <BackgroundPicker close={()=>setBackgroundOpen(false)} themeName={themeName} applyTheme={applyTheme}/>}
     </div>
   )
 }
@@ -409,39 +414,39 @@ function Header({page,navigate,openSettings,openMusic,openBackground,mobileOpen,
 function Home({navigate,progress}){
   const popular=subjects.slice(0,6)
   return <div className="home-page fade-in mx-auto max-w-[1200px] px-4 pb-16 pt-8 md:px-8 md:pt-12">
-    <section className="hero-saas grid min-h-[390px] items-center gap-8 overflow-hidden rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-zinc-900/90 to-[#101012] px-6 py-10 md:grid-cols-[1.15fr_.85fr] md:px-12">
-      <div className="hero-atmosphere" aria-hidden="true">
+    <section className="hero-saas grid min-h-[390px] items-center gap-8 overflow-hidden rounded-3xl border border-zinc-800/80 bg-gradient-to-br from-theme-bg via-zinc-900/80 to-theme-bg px-6 py-10 md:grid-cols-[1.15fr_.85fr] md:px-12">
+      <div className="hero-atmosphere hidden md:block" aria-hidden="true">
         <span className="hero-orbit hero-orbit-one"/>
         <span className="hero-orbit hero-orbit-two"/>
         <span className="hero-node hero-node-one"/>
         <span className="hero-node hero-node-two"/>
         <span className="hero-node hero-node-three"/>
       </div>
-      <div>
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1.5 text-xs text-violet-300"><Sparkles size={14}/>Персональний AI-наставник</div>
-        <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">Навчайся розумніше з <span className="text-violet-400">AI</span></h1>
-        <p className="mt-5 max-w-lg text-base leading-7 text-zinc-400 md:text-lg">Твій персональний помічник у світі знань. Розбирай складні теми та перевіряй себе у власному темпі.</p>
+      <div className="md:col-span-1">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-theme-accent/20 bg-theme-accent/10 px-3 py-1.5 text-sm text-theme-accent"><Sparkles size={14}/>Персональний AI-наставник</div>
+        <h1 className="mt-4 max-w-xl text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl text-white">Навчайся розумніше з <span className="text-theme-accent">AI</span></h1>
+        <p className="mt-5 max-w-lg text-base leading-7 text-zinc-200 md:text-lg">Твій персональний помічник у світі знань. Розбирай складні теми та перевіряй себе у власному темпі.</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <button onClick={()=>navigate('subjects')} className="flex h-12 items-center gap-2 rounded-xl bg-violet-600 px-5 font-semibold shadow-[0_10px_30px_rgba(139,92,246,.18)] hover:bg-violet-500"><Play size={17} fill="currentColor"/>Почати навчання</button>
-          <button onClick={()=>navigate('chat')} className="flex h-12 items-center gap-2 rounded-xl border border-zinc-700 px-5 font-semibold text-zinc-200 hover:border-violet-500/60 hover:bg-zinc-900"><MessageCircle size={17}/>Запитати AI</button>
+          <button onClick={()=>navigate('subjects')} className="flex h-12 items-center gap-2 rounded-xl bg-theme-accent px-5 font-semibold shadow-[0_10px_30px_rgba(var(--accent-rgb),.18)] hover:hover:bg-theme-accent/90">Почати навчання</button>
+          <button onClick={()=>navigate('chat')} className="flex h-12 items-center gap-2 rounded-xl border border-zinc-700 px-5 font-semibold text-zinc-300 hover:border-theme-accent/60 hover:bg-zinc-900">Запитати AI</button>
         </div>
       </div>
-      <div className="relative mx-auto h-[280px] w-full max-w-[390px]">
-        <div className="hero-illustration-glow absolute inset-8 rounded-full bg-violet-600/10 blur-3xl"/>
+      <div className="md:col-span-1 relative mx-auto h-[280px] w-full max-w-[390px]">
+        <div className="hero-illustration-glow absolute inset-8 rounded-full bg-theme-accent/10 blur-3xl"/>
         <div className="hero-illustration-card absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rotate-6 rounded-[2rem] border border-zinc-900 bg-zinc-900/80 p-5 shadow-2xl">
           <div className="h-full rounded-xl border border-zinc-800 bg-[#111114] p-4">
-            <div className="mb-4 flex items-center gap-2"><div className="hero-illustration-dot h-2 w-2 rounded-full bg-violet-400"/><div className="h-2 w-24 rounded-full bg-zinc-700"/></div>
+            <div className="mb-4 flex items-center gap-2"><div className="hero-illustration-dot h-2 w-2 rounded-full bg-theme-accent"/><div className="h-2 w-24 rounded-full bg-zinc-700"/></div>
             <div className="space-y-3"><div className="hero-illustration-line h-2.5 rounded-full bg-zinc-800"/><div className="hero-illustration-line h-2.5 w-4/5 rounded-full bg-zinc-800"/><div className="hero-illustration-line h-2.5 w-3/5 rounded-full bg-zinc-800"/></div>
-            <div className="mt-7 grid grid-cols-2 gap-2"><div className="hero-illustration-mini h-14 rounded-lg border border-zinc-800 bg-zinc-900"/><div className="hero-illustration-mini h-14 rounded-lg border border-violet-500/30 bg-violet-500/10"/></div>
+            <div className="mt-7 grid grid-cols-2 gap-2"><div className="hero-illustration-mini h-14 rounded-lg border border-zinc-800 bg-zinc-900"/><div className="hero-illustration-mini h-14 rounded-lg border border-theme-accent/30 bg-theme-accent/10"/></div>
           </div>
         </div>
-        <div className="hero-float-badge hero-float-badge-top absolute right-3 top-10 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs shadow-xl"><span className="text-violet-300">+10</span> балів</div>
+        <div className="hero-float-badge hero-float-badge-top absolute right-3 top-10 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs shadow-xl"><span className="text-theme-accent">+10</span> балів</div>
         <div className="hero-float-badge hero-float-badge-bottom absolute bottom-7 left-6 flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs shadow-xl"><Target size={15} className="text-emerald-400"/>Точність 100%</div>
       </div>
     </section>
 
     <section className="daily-quests mt-12 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
-      <div className="mb-5 flex items-center justify-between"><div><p className="flex items-center gap-1 text-xs text-violet-400"><Flame size={14}/>Щоденні завдання</p><h2 className="mt-1 text-lg font-semibold">Цілі на сьогодні</h2></div><span className="text-xs text-zinc-500">оновлення щодня</span></div>
+      <div className="mb-5 flex items-center justify-between"><div><p className="flex items-center gap-1 text-xs text-theme-accent"><Flame size={14}/>Щоденні завдання</p><h2 className="mt-1 text-lg font-semibold">Цілі на сьогодні</h2></div><span className="text-xs text-zinc-500">оновлення щодня</span></div>
       <div className="grid gap-3 md:grid-cols-3">{[
         ['answer','Дати 5 правильних відповідей',Math.min(progress.completed?5:0,5),5,20],
         ['lesson','Завершити 1 заняття',Math.min(progress.completed||0,1),1,30],
@@ -452,11 +457,11 @@ function Home({navigate,progress}){
     <section className="mt-12">
       <div className="mb-5 flex items-end justify-between"><div><p className="text-xs uppercase tracking-[.18em] text-violet-400">Навчальні напрями</p><h2 className="mt-2 text-2xl font-bold">Популярні предмети</h2></div><button onClick={()=>navigate('subjects')} className="hidden text-sm text-zinc-400 hover:text-white sm:block">Усі предмети →</button></div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {popular.map((subject)=>{const Icon=icons[subject.icon];return <button key={subject.id} onClick={()=>navigate('subjects')} className="subject-card card-hover flex items-center gap-4 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-left"><div className="subject-card-icon grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-400"><Icon size={23}/></div><div><h3 className="font-semibold">{subject.name}</h3><p className="mt-1 line-clamp-1 text-xs text-zinc-500">{subject.description}</p></div><ChevronRight size={17} className="subject-card-arrow ml-auto shrink-0 text-zinc-600"/></button>})}
+        {popular.map((subject)=>{const Icon=icons[subject.icon];return <button key={subject.id} onClick={()=>navigate('subjects')} className="subject-card card-hover flex items-center gap-4 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-left"><div className="subject-card-icon grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-theme-accent/10 text-theme-accent"><Icon size={23}/></div><div><h3 className="font-semibold">{subject.name}</h3><p className="mt-1 line-clamp-1 text-xs text-zinc-500">{subject.description}</p></div><ChevronRight size={17} className="subject-card-arrow ml-auto shrink-0 text-zinc-600"/></button>})}
       </div>
     </section>
     <section className="mt-12 grid gap-3 md:grid-cols-3">
-      {[['Персональний темп','Навчайся тоді, коли тобі зручно.',Clock3],['Розумні пояснення','Отримуй зрозумілі приклади від AI.',Bot],['Відстеження прогресу','Бач прогрес і розвивай сильні сторони.',Trophy]].map(([title,text,Icon])=><div key={title} className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5"><Icon size={22} className="mb-4 text-violet-400"/><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p></div>)}
+      {[['Персональний темп','Навчайся тоді, коли тобі зручно.',Clock3],['Розумні пояснення','Отримуй зрозумілі приклади від AI.',Bot],['Відстеження прогресу','Бач прогрес і розвивай сильні сторони.',Trophy]].map(([title,text,Icon])=><div key={title} className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5"><Icon size={22} className="mb-4 text-theme-accent"/><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p></div>)}
     </section>
   </div>
 }
@@ -467,13 +472,13 @@ function Subjects({chooseSubject}){
   const categories={Усі:subjects,Точні:subjects.filter(s=>['math','physics','chemistry','informatics','astronomy'].includes(s.id)),Гуманітарні:subjects.filter(s=>['history','language','literature','world','foreign','civics'].includes(s.id)),Природничі:subjects.filter(s=>['biology','geography','astronomy','chemistry','physics'].includes(s.id)),Мови:subjects.filter(s=>['language','english','literature','foreign'].includes(s.id))}
   const filtered=categories[filter].filter(s=>s.name.toLowerCase().includes(search.toLowerCase()))
   return <div className="subjects-page fade-in mx-auto max-w-[1200px] px-4 pb-16 pt-8 md:px-8 md:pt-10">
-    <div className="mb-7"><p className="text-xs uppercase tracking-[.18em] text-violet-400">Каталог знань</p><h1 className="mt-2 text-3xl font-bold md:text-4xl">Оберіть предмет</h1><p className="mt-2 text-zinc-500">14 навчальних напрямів за шкільною програмою</p></div>
+    <div className="mb-7"><p className="text-xs uppercase tracking-[.18em] text-theme-accent">Каталог знань</p><h1 className="mt-2 text-3xl font-bold md:text-4xl">Оберіть предмет</h1><p className="mt-2 text-zinc-500">14 навчальних напрямів за шкільною програмою</p></div>
     <div className="mb-6 flex flex-col gap-3 sm:flex-row">
       <div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Пошук предмета..." className="h-12 w-full rounded-xl border border-zinc-800 bg-zinc-900/60 pl-10 pr-4 outline-none placeholder:text-zinc-600 focus:border-violet-500/60"/></div>
-      <div className="flex gap-2 overflow-x-auto pb-1">{Object.keys(categories).map(c=> <button key={c} onClick={()=>setFilter(c)} className={`h-12 shrink-0 rounded-xl border px-4 text-sm ${filter===c?'border-violet-500/40 bg-violet-500/15 text-violet-300':'border-zinc-800 text-zinc-400 hover:border-zinc-600'}`}>{c}</button>)}</div>
+      <div className="flex gap-2 overflow-x-auto pb-1">{Object.keys(categories).map(c=> <button key={c} onClick={()=>setFilter(c)} className={`h-12 shrink-0 rounded-xl border px-4 text-sm ${filter===c?'border-theme-accent/40 bg-theme-accent/15 text-theme-accent':'border-zinc-800 text-zinc-400 hover:border-zinc-600'}`}>{c}</button>)}</div>
     </div>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {filtered.map(subject=>{const Icon=icons[subject.icon];return <article key={subject.id} className="subject-catalog-card card-hover flex min-h-[210px] flex-col rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><div className="mb-5 flex items-start justify-between"><div className="subject-card-icon grid h-11 w-11 place-items-center rounded-xl bg-violet-500/10 text-violet-400"><Icon size={22}/></div><span className="rounded-full border border-zinc-800 px-2 py-1 text-[10px] text-zinc-500">{subject.themes.length} теми</span></div><h2 className="font-bold">{subject.name}</h2><p className="mt-2 flex-1 text-sm leading-6 text-zinc-500">{subject.description}</p><button onClick={()=>chooseSubject(subject)} className="mt-4 flex h-10 items-center justify-between rounded-lg border border-zinc-700 px-3 text-sm text-zinc-300 hover:border-violet-500/50 hover:bg-violet-500/10">Обрати<ChevronRight size={16}/></button></article>})}
+      {filtered.map(subject=>{const Icon=icons[subject.icon];return <article key={subject.id} className="subject-catalog-card card-hover flex min-h-[210px] flex-col rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5"><div className="mb-5 flex items-start justify-between"><div className="subject-card-icon grid h-11 w-11 place-items-center rounded-xl bg-theme-accent/10 text-theme-accent"><Icon size={22}/></div><span className="rounded-full border border-zinc-800 px-2 py-1 text-[10px] text-zinc-500">{subject.themes.length} теми</span></div><h2 className="font-bold">{subject.name}</h2><p className="mt-2 flex-1 text-sm leading-6 text-zinc-500">{subject.description}</p><button onClick={()=>chooseSubject(subject)} className="mt-4 flex h-10 items-center justify-between rounded-lg border border-zinc-700 px-3 text-sm text-zinc-300 hover:border-theme-accent/50 hover:bg-theme-accent/10">Обрати<ChevronRight size={16}/></button></article>})}
     </div>
   </div>
 }
@@ -481,19 +486,19 @@ function Subjects({chooseSubject}){
 function ThemePage({subject,selectedTheme,setSelectedTheme,difficulty,setDifficulty,questionCount,setQuestionCount,mix,setMix,exam,setExam,generating,setGenerating,start}){
   const Icon=icons[subject.icon]
   const [customTopic,setCustomTopic]=useState('')
-  const btnClass=generating?'mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zinc-800 text-zinc-500 cursor-not-allowed':'mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 font-semibold hover:bg-violet-500'
+  const btnClass=generating?'mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zinc-800 text-zinc-500 cursor-not-allowed':'mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-theme-accent font-semibold hover:bg-theme-accent/90'
   return <div className="theme-page fade-in mx-auto max-w-[1100px] px-4 pb-16 pt-8 md:px-8 md:pt-10">
     <button onClick={()=>history.back()} className="mb-6 text-sm text-zinc-500 hover:text-white">← Назад до предметів</button>
     <div className="mb-8 flex items-center gap-4"><div className="grid h-14 w-14 place-items-center rounded-2xl bg-violet-500/10 text-violet-400"><Icon size={27}/></div><div><p className="text-xs text-zinc-500">Предмет</p><h1 className="text-3xl font-bold">{subject.name}</h1></div></div>
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <section><h2 className="mb-4 text-lg font-semibold">Навчальні теми</h2>
         <div className="mb-4 flex gap-2"><input value={customTopic} onChange={e=>setCustomTopic(e.target.value)} onKeyDown={e=>e.key==='Enter'&&customTopic.trim()&&setSelectedTheme({name:customTopic.trim(),description:'Власна тема для навчання.',material:`Працюємо з темою «${customTopic.trim()}». Розділи її на означення, приклад і перевірку знань.`,concepts:[subject.name,'означення','приклад','перевірка'],example:'Спочатку сформулюй правило, потім розв’яжи простий приклад.'})} placeholder="Власна тема або запит..." className="h-11 flex-1 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 text-sm outline-none focus:border-violet-500/60"/><button onClick={()=>customTopic.trim()&&setSelectedTheme({name:customTopic.trim(),description:'Власна тема для навчання.',material:`Працюємо з темою «${customTopic.trim()}». Розділи її на означення, приклад і перевірку знань.`,concepts:[subject.name,'означення','приклад','перевірка'],example:'Спочатку сформулюй правило, потім розв’яжи простий приклад.'})} className="h-11 rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 text-sm text-violet-300">Додати</button></div>
-        <div className="space-y-3">{subject.themes.map(theme=><button key={theme.name} onClick={()=>{setSelectedTheme(theme);setMix(false)}} className={`w-full rounded-xl border p-5 text-left transition ${selectedTheme?.name===theme.name&&!mix?'border-violet-500/50 bg-violet-500/[.08]':'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'}`}><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold">{theme.name}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{theme.description}</p></div><div className={`mt-1 h-5 w-5 shrink-0 rounded-full border ${selectedTheme?.name===theme.name&&!mix?'border-violet-400 bg-violet-500':'border-zinc-600'}`}/></div></button>)}
-        <button onClick={()=>setMix(true)} className={`mt-3 w-full rounded-xl border p-5 text-left ${mix?'border-violet-500/50 bg-violet-500/[.08]':'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'}`}><div className="flex items-start gap-3"><Zap size={20} className="mt-0.5 text-violet-400"/><div><h3 className="font-semibold">Навчальний мікс</h3><p className="mt-2 text-sm leading-6 text-zinc-500">Перемішані теми предмета для комплексного повторення.</p></div></div></button></div></section>
+        <div className="space-y-3">{subject.themes.map(theme=><button key={theme.name} onClick={()=>{setSelectedTheme(theme);setMix(false)}} className={`w-full rounded-xl border p-5 text-left transition ${selectedTheme?.name===theme.name&&!mix?'border-theme-accent/50 bg-theme-accent/[.08]':'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'}`}><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold">{theme.name}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{theme.description}</p></div><div className={`mt-1 h-5 w-5 shrink-0 rounded-full border ${selectedTheme?.name===theme.name&&!mix?'border-theme-accent bg-theme-accent':'border-zinc-600'}`}/></div></button>)}
+        <button onClick={()=>setMix(true)} className={`mt-3 w-full rounded-xl border p-5 text-left ${mix?'border-theme-accent/50 bg-theme-accent/[.08]':'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'}`}><div className="flex items-start gap-3"><Zap size={20} className="mt-0.5 text-theme-accent"/><div><h3 className="font-semibold">Навчальний мікс</h3><p className="mt-2 text-sm leading-6 text-zinc-500">Перемішані теми предмета для комплексного повторення.</p></div></div></button></div></section>
       <aside className="h-fit rounded-2xl border border-zinc-800 bg-zinc-900/55 p-5">
         <h2 className="mb-5 font-semibold">Параметри заняття</h2>
-        <div><p className="mb-2 text-xs text-zinc-500">Рівень складності</p><div className="grid grid-cols-3 gap-2">{['Легкий','Середній','Складний'].map(level=><button key={level} onClick={()=>setDifficulty(level)} className={`rounded-lg border py-2.5 text-xs ${difficulty===level?'border-violet-500/40 bg-violet-500/15 text-violet-300':'border-zinc-800 text-zinc-400'}`}>{level}</button>)}</div></div>
-        <div className="mt-5"><p className="mb-2 text-xs text-zinc-500">Кількість запитань</p><div className="grid grid-cols-4 gap-2">{[5,10,15,20].map(count=><button key={count} onClick={()=>setQuestionCount(count)} className={`rounded-lg border py-2.5 text-xs ${questionCount===count?'border-violet-500/40 bg-violet-500/15 text-violet-300':'border-zinc-800 text-zinc-400'}`}>{count}</button>)}</div></div>
+        <div><p className="mb-2 text-xs text-zinc-500">Рівень складності</p><div className="grid grid-cols-3 gap-2">{['Легкий','Середній','Складний'].map(level=><button key={level} onClick={()=>setDifficulty(level)} className={`rounded-lg border py-2.5 text-xs ${difficulty===level?'border-theme-accent/40 bg-theme-accent/15 text-theme-accent':'border-zinc-800 text-zinc-400'}`}>{level}</button>)}</div></div>
+        <div className="mt-5"><p className="mb-2 text-xs text-zinc-500">Кількість запитань</p><div className="grid grid-cols-4 gap-2">{[5,10,15,20].map(count=><button key={count} onClick={()=>setQuestionCount(count)} className={`rounded-lg border py-2.5 text-xs ${questionCount===count?'border-theme-accent/40 bg-theme-accent/15 text-theme-accent':'border-zinc-800 text-zinc-400'}`}>{count}</button>)}</div></div>
         <button onClick={()=>setExam(!exam)} className={`mt-5 flex w-full items-center justify-between rounded-xl border p-3 text-sm ${exam?'border-red-500/40 bg-red-500/[.08] text-red-300':'border-zinc-800 text-zinc-400'}`}><span className="flex items-center gap-2"><Timer size={16}/>Екзаменаційний режим</span><span className={`h-5 w-9 rounded-full p-0.5 ${exam?'bg-red-500':'bg-zinc-700'}`}><span className={`block h-4 w-4 rounded-full bg-white transition ${exam?'translate-x-4':'translate-x-0'}`}/></span></button>
         <button onClick={start} className={btnClass} disabled={generating}><Play size={17} fill="currentColor"/>{generating?'Генеруємо...':'Розпочати навчання'}</button>
       </aside>
@@ -508,7 +513,14 @@ function getApiConfig(){
 }
 
 async function generateQuestionsAI({subject,theme,difficulty,count,key,model}){
-  const prompt=`Згенеруй рівно ${count} унікальних запитань для опитування з предмета "${subject.name}", тема: "${theme.name}", рівень складності: "${difficulty}".\nМатеріал теми: ${theme.material}\nКлючові поняття: ${theme.concepts.join(', ')}\nПриклад: ${theme.example}\n\nВимоги до складності:\n- Легкий: базові знання, прості запитання, зрозумілі формулювання (наприклад: «Який результат 25% від 80?»).\n- Середній: розуміння матеріалу, застосування знань, логічні завдання (наприклад: «Розв'яжіть: 3x − 6 = 9»).\n- Важкий: поглиблені знання, аналіз, порівняння, складніші завдання, що вимагають кількох кроків розв'язання.\n\nФормат відповіді: валідний JSON масив без додаткового тексту.\nКожен елемент: ["текст запитання", ["варіант1","варіант2","варіант3","варіант4"], "правильна відповідь", "пояснення"]\nУсі варіанти повинні бути різними. Запитання не повинні повторюватись.\nМова: українська. Поверни тільки JSON масив з рівно ${count} елементами.`
+  const difficultyDescriptions={
+    'Легкий':'базові знання, прості запитання, зрозумілі формулювання, перевірка основних понять',
+    'Середній':'розуміння матеріалу, застосування знань на практиці, завдання requiring аналізу та логічного мислення',
+    'Складний':'поглиблене розуміння матеріалу, складні логічні завдання, аналіз інформації, нестандартні ситуації'
+  }
+  const diffDesc=difficultyDescriptions[difficulty]||difficultyDescriptions['Середній']
+
+  const prompt=`Згенеруй рівно ${count} унікальних запитань для опитування з предмета "${subject.name}", тема: "${theme.name}", рівень складності: "${difficulty}".\nМатеріал теми: ${theme.material}\nКлючові поняття: ${theme.concepts.join(', ')}\nПриклад: ${theme.example}\n\nВимоги до складності ("${difficulty}"): ${diffDesc}.\n\nФормат відповіді: валідний JSON масив без додаткового тексту.\nКожен елемент: ["текст запитання", ["варіант1","варіант2","варіант3","варіант4"], "правильна відповідь", "пояснення"]\nУсі варіанти повинні бути різними. Запитання не повинні повторюватись.\nМова: українська. Поверни тільки JSON масив з рівно ${count} елементами.`
   const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{
     method:'POST',
     headers:{'Content-Type':'application/json',Authorization:`Bearer ${key}`},
@@ -522,7 +534,12 @@ async function generateQuestionsAI({subject,theme,difficulty,count,key,model}){
   if(jsonStart<0||jsonEnd<0) throw new Error('No JSON in response')
   const parsed=JSON.parse(content.slice(jsonStart,jsonEnd+1))
   if(!Array.isArray(parsed)) throw new Error('Response is not an array')
-  return parsed
+  const validQuestions=parsed.filter(q=>{
+    return Array.isArray(q)&&q.length===4&&typeof q[0]==='string'&&q[0].trim().length>0&&Array.isArray(q[1])&&q[1].length===4&&typeof q[2]==='string'&&q[2].trim().length>0&&typeof q[3]==='string'&&q[3].trim().length>0
+  })
+  if(validQuestions.length===0) throw new Error('No valid questions in response')
+  if(validQuestions.length<count) throw new Error(`Only ${validQuestions.length} valid questions, need ${count}`)
+  return validQuestions.slice(0,count)
 }
 
 function shuffleBank(bank){
@@ -544,19 +561,29 @@ async function startLearning({selectedSubject,selectedTheme,difficulty,questionC
   const theme=selectedTheme||{name:'Навчальна тема',description:'',material:'',concepts:[],example:''}
   let selected=null
   const {key,model}=getApiConfig()
+  const maxRetries=2
+
   if(key.trim()){
-    try{
-      const generated=await generateQuestionsAI({subject:selectedSubject,theme,difficulty,count:questionCount,key,model})
-      if(Array.isArray(generated)&&generated.length>0){
-        selected=deduplicateQuestions(generated).slice(0,questionCount)
+    for(let attempt=0; attempt<maxRetries; attempt++){
+      try{
+        const generated=await generateQuestionsAI({subject:selectedSubject,theme,difficulty,count:questionCount,key,model})
+        if(Array.isArray(generated)&&generated.length>0){
+          selected=deduplicateQuestions(generated)
+          if(selected.length>=questionCount){
+            selected=selected.slice(0,questionCount)
+            break
+          }
+        }
+      }catch{
+        // repeat attempt
       }
-    }catch{
-      selected=null
     }
   }
+
   if(!selected||selected.length===0){
     selected=shuffleBank(bank).slice(0,questionCount)
   }
+
   const usedTexts=new Set(selected.map(q=>String(q[0]||'').toLowerCase().trim()))
   while(selected.length<questionCount){
     const extra=shuffleBank(bank).filter(q=>{
@@ -568,9 +595,11 @@ async function startLearning({selectedSubject,selectedTheme,difficulty,questionC
     selected.push(...extra)
   }
   selected=selected.slice(0,questionCount)
+
   if(selected.length===0){
     selected=shuffleBank(bank).slice(0,Math.min(questionCount,bank.length))
   }
+
   setLearning({subject:selectedSubject,theme:mix?{name:'Навчальний мікс',description:'Комбіноване повторення тем предмета.',material:theme.material,concepts:theme.concepts,example:theme.example}:theme,difficulty,questionCount:questionCount,mix,exam,questions:selected})
   navigate('learning')
 }
@@ -785,27 +814,27 @@ function VoicePage({subject}) {
   </div>
 }
 
-function MusicModal({close}) {
+function MusicPlayer({close,isOpen}) {
   const [query,setQuery]=useState('')
   const [tracks,setTracks]=useState([])
   const [queue,setQueue]=useState([])
-  const [current,setCurrent]=useState(null)
-  const [loading,setLoading]=useState(false)
-  const [error,setError]=useState('')
+  const [currentIndex,setCurrentIndex]=useState(null)
   const [isPlaying,setIsPlaying]=useState(false)
-  const [progress,setProgress]=useState(0)
-  const [duration,setDuration]=useState(0)
+  const [progressMs,setProgressMs]=useState(0)
+  const [durationMs,setDurationMs]=useState(0)
   const [volume,setVolume]=useState(()=>Number(localStorage.getItem('blackboard-music-volume')||0.8))
+  const [isMuted,setIsMuted]=useState(false)
   const [repeat,setRepeat]=useState('off')
   const [favorites,setFavorites]=useState(()=>{try{return JSON.parse(localStorage.getItem('blackboard-music-favorites')||'[]')}catch{return []}})
   const [view,setView]=useState('search')
-  const [playlists,setPlaylists]=useState(()=>{try{return JSON.parse(localStorage.getItem('blackboard-music-playlists')||'[]')}catch{return []}})
-  const [activePlaylistId,setActivePlaylistId]=useState(null)
-  const [playlistName,setPlaylistName]=useState('')
+  const [searchError,setSearchError]=useState(null)
+  const [isSearching,setIsSearching]=useState(false)
+  const [streamError,setStreamError]=useState(null)
   const audioRef=useRef(null)
   const streamFallbackRef=useRef([])
   const streamFallbackIndexRef=useRef(0)
   const streamTimeoutRef=useRef(null)
+  const animationFrameRef=useRef(null)
   const search=async()=>{
     const term=query.trim()
     if(!term)return
@@ -976,28 +1005,226 @@ function MusicModal({close}) {
     if(!audio)return
     audio.addEventListener('timeupdate',()=>{if(audio.duration){setProgress((audio.currentTime/audio.duration)*100);setDuration(audio.duration)}})
   },[])
-  return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&close()}>
-    <div className="w-full max-w-2xl rounded-2xl border border-zinc-800 bg-[#18181b] p-5 shadow-2xl">
-      <div className="flex items-center justify-between mb-4"><h2 className="text-lg font-bold">Музичний плеєр</h2><button onClick={close} className="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800"><X size={16}/></button></div>
-      <div className="relative mb-4"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==='Enter'&&search()} placeholder="Пошук музики..." className="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-10 pr-4 outline-none"/><button onClick={search} disabled={loading} className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-violet-400 disabled:opacity-50">🔍</button></div>
-      {error&&<div className="mb-3 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">{error}</div>}
-      <div className="mb-4"><div className="flex items-center justify-between mb-1"><span className="text-xs text-zinc-500">{formatTime(progress)}</span><span className="text-xs text-zinc-500">{formatTime(duration)}</span></div><input type="range" min="0" max="100" value={progress} onChange={e=>seek(Number(e.target.value))} className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-violet-600"/></div>
-      <div className="mb-5"><div className="flex items-center justify-between"><h3 className="font-semibold text-white">{current?.title||'Трек не обрано'}</h3><span className="text-xs text-zinc-500">{current?.provider||''}</span></div><p className="text-xs text-zinc-500">{current?.artist||''}</p><div className="flex items-center gap-4 mt-4"><button onClick={moveTrack} className="grid h-10 w-10 place-items-center rounded-lg border border-zinc-800 text-zinc-400 hover:text-white"><SkipBack size={20}/></button><button onClick={togglePlay} className="grid h-14 w-14 place-items-center rounded-full bg-violet-600 text-white shadow-[0_0_20px_rgba(139,92,246,.4)]"><Play size={24}/></button><button onClick={moveTrack} className="grid h-10 w-10 place-items-center rounded-lg border border-zinc-800 text-zinc-400 hover:text-white"><SkipForward size={20}/></button></div><div className="flex items-center gap-2 mt-3"><button onClick={()=>toggleFavorite(current)} className={`grid h-9 w-9 place-items-center rounded-lg border rounded-full text-xs ${favorites.some(f=>f.id===current?.id)?'border-emerald-500 text-emerald-400':'border-zinc-800 text-zinc-500'}`}>★</button><button onClick={()=>setRepeat(repeat==='off'?'one':repeat==='one'?'all':'off')} className={`grid h-9 w-9 place-items-center rounded-lg border rounded-full text-xs ${repeat==='all'?'border-violet-500 text-violet-400':repeat==='one'?'border-violet-500 text-violet-400':'border-zinc-800 text-zinc-500'}`}>🔁</button><input type="range" min="0" max="1" step="0.1" value={volume} onChange={e=>setVolume(Number(e.target.value))} className="h-2 bg-zinc-700 rounded-lg appearance-none accent-violet-600"/></div></div>
-      <div className="mt-4 border-t border-zinc-800 pt-3"><h4 className="text-xs font-semibold text-zinc-400 mb-2">Плейлисти</h4><div className="space-y-2">{playlists.map(playlist=><div key={playlist.id} className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/50 px-3 py-2 text-sm"><span className="text-zinc-400">{playlist.name}</span><span className="text-xs text-zinc-600 ml-auto">{playlist.tracks.length} треків</span></div>)}</div></div>
+  if(!isOpen) return null
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end justify-end p-3 sm:p-6" onMouseDown={e=>e.target===e.currentTarget&&close()}>
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="relative flex h-[min(560px,85vh)] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-[#18181b]/90 shadow-2xl backdrop-blur-xl transition-all duration-300" onClick={e=>e.stopPropagation()}>
+          <div className="relative flex items-center justify-between border-b border-zinc-800 px-4 py-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-purple-600 text-white shadow-[0_0_20px_rgba(139,92,246,.4)]">
+                <Music size={18}/>
+              </span>
+              <span className="font-semibold text-sm text-white">Музичний плеєр</span>
+            </div>
+            <button type="button" onClick={close} className="icon-button h-8 w-8" aria-label="Закрити плеєр">
+              <X size={16}/>
+            </button>
+          </div>
+
+          <div className="relative px-4 pt-4">
+            {streamError ? (
+              <div className="mb-3 flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+                <span className="flex-1">{streamError}</span>
+                <div className="flex shrink-0 gap-1.5">
+                  {queue.length>1 ? (
+                    <button type="button" onClick={()=>{dismissStreamError();next()}} className="rounded-md bg-red-500/20 px-2 py-0.5 font-medium text-red-400 transition-colors hover:bg-red-500/30">Наступний</button>
+                  ) : null}
+                  <button type="button" onClick={dismissStreamError} className="rounded-md bg-zinc-800 px-2 py-0.5 font-medium text-zinc-400 transition-colors hover:bg-zinc-700">Закрити</button>
+                </div>
+              </div>
+            ) : null}
+            {current ? (
+              <div className="flex gap-3">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-zinc-900 shadow-[0_0_24px_rgba(139,92,246,.2)] ring-1 ring-zinc-800">
+                  {current.artworkUrl ? (
+                    <img src={current.artworkUrl} alt={current.album} className="h-full w-full object-cover transition-transform duration-700" loading="lazy"/>
+                  ) : null}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-white leading-tight">{current.title}</p>
+                  <p className="mt-0.5 truncate text-xs text-zinc-400">{current.artist}</p>
+                  <p className="mt-0.5 truncate text-xs text-zinc-500">{current.album||''}</p>
+                </div>
+                <button type="button" onClick={()=>toggleFavorite(current)} aria-label={currentIsFavorite?'Видалити з обраних':'Додати до обраних'} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-300 hover:scale-110">
+                  <Heart className={`h-4 w-4 transition-colors duration-300 ${currentIsFavorite?'fill-red-500 text-red-500':'text-zinc-500 hover:text-red-500'}`}/>
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-lg border border-zinc-800 bg-zinc-950/40 px-3 py-4 text-center text-xs text-zinc-500">Обери композицію, щоб почати слухати</div>
+            )}
+          </div>
+
+          <div className="relative px-4 pt-3">
+            <div className="group relative h-1.5 cursor-pointer rounded-full bg-zinc-800 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]" onClick={(event)=>{
+              const rect=event.currentTarget.getBoundingClientRect()
+              const ratio=(event.clientX-rect.left)/rect.width
+              seek(Math.min(Math.max(ratio,0),1))
+            }}>
+              <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-violet-500 via-indigo-500 to-purple-600 shadow-[0_0_12px_rgba(139,92,246,.6)]" style={{width:`${progressPercent}%`}}/>
+              <div className="pointer-events-none absolute -top-1 h-3.5 w-3.5 rounded-full bg-white opacity-0 shadow-[0_0_12px_rgba(139,92,246,.6)] transition-opacity duration-300 group-hover:opacity-100" style={{left:`calc(${progressPercent}% - 7px)`}}/>
+            </div>
+            <div className="mt-1 flex justify-between text-[10px] tabular-nums text-zinc-500">
+              <span>{formatTime(progressMs)}</span>
+              <span>{formatTime(durationMs)}</span>
+            </div>
+          </div>
+
+          <div className="relative flex items-center justify-center gap-2 px-4 py-3">
+            <button type="button" onClick={cycleRepeat} aria-label="Режим повтору" className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-300 hover:scale-110 ${repeat!=='off'?'text-violet-400':'text-zinc-400 hover:text-white'}`}>
+              {repeat==='one'?<Repeat1 size={18}/>:<Repeat size={18}/>}
+            </button>
+            <button type="button" onClick={previous} disabled={!current} className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 transition-all duration-300 hover:scale-110 hover:text-white disabled:opacity-40 disabled:hover:scale-100" aria-label="Попередній трек"><SkipBack size={18}/></button>
+            <button type="button" onClick={togglePlay} disabled={!current} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 via-indigo-500 to-purple-600 text-white shadow-[0_0_26px_-4px_rgba(139,92,246,.6)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_34px_-4px_rgba(168,85,247,.8)] active:scale-95 disabled:opacity-40 disabled:hover:scale-100" aria-label={isPlaying?'Пауза':'Відтворити'}>{isPlaying?<Pause size={20}/>:<Play size={20}/>}</button>
+            <button type="button" onClick={next} disabled={!current} className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 transition-all duration-300 hover:scale-110 hover:text-white disabled:opacity-40 disabled:hover:scale-100" aria-label="Наступний трек"><SkipForward size={18}/></button>
+            <div className="flex items-center gap-1">
+              <button type="button" onClick={toggleMute} aria-label={isMuted?'Увімкнути звук':'Вимкнути звук'} className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 transition-all duration-300 hover:text-white">
+                {isMuted||volume===0?<VolumeX size={18}/>:volume<0.5?<Volume1 size={18}/>:<Volume2 size={18}/>}
+              </button>
+              <input type="range" min={0} max={1} step={0.01} value={volumeDisplay} onChange={(e)=>setVolumeValue(Number(e.target.value))} aria-label="Гучність" className="h-1 w-16 cursor-pointer accent-violet-600"/>
+            </div>
+          </div>
+
+          <div className="relative flex gap-1 border-b border-zinc-800 px-3">
+            {['search','queue','favorites'].map(tab=>{
+              const labels={search:'Пошук',queue:'Черга',favorites:'Обрані'}
+              const count=tab==='queue'?queue.length:tab==='favorites'?favorites.length:null
+              return (
+                <button key={tab} type="button" onClick={()=>setView(tab)} className={`relative px-3 py-2 text-xs font-medium transition-colors duration-300 ${view===tab?'text-white':'text-zinc-400 hover:text-white'}`}>
+                  {labels[tab]}
+                  {count!==null&&count>0?<span className="ml-1 text-violet-400">{count}</span>:null}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-3 py-3">
+            {view==='search' ? (
+              <div className="space-y-3">
+                <form onSubmit={(e)=>{e.preventDefault();search()}} className="flex gap-2">
+                  <div className="relative min-w-0 flex-1">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"/>
+                    <input type="text" value={query} maxLength={120} onChange={(e)=>setQuery(e.target.value)} placeholder="Назва пісні або виконавець" aria-label="Пошук музики" className="field pl-9 h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-10 pr-4 outline-none focus:border-violet-500/60 text-sm text-white"/>
+                  </div>
+                  <button type="submit" disabled={isSearching} className="px-4 py-2 text-xs rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-white disabled:opacity-50 disabled:hover:border-zinc-800">{isSearching?'Шукаю...':'Знайти'}</button>
+                </form>
+
+                {searchError?<p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">{searchError}</p>:null}
+
+                <ul className="space-y-1.5">
+                  {tracks.map(track=>{
+                    const active=current?.id===track.id
+                    const fav=isFavorite(track)
+                    return (
+                      <li key={track.id}>
+                        <div className={`flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-all duration-300 ${active?'border-violet-500/40 bg-violet-500/10':'border-transparent hover:border-zinc-700 hover:bg-zinc-950/50'}`}>
+                          <button type="button" onClick={()=>setQueue(tracks,tracks.indexOf(track))} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+                            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded bg-zinc-900">
+                              {track.artworkUrl?<img src={track.artworkUrl} alt={track.album} className="h-full w-full object-cover" loading="lazy"/>:null}
+                              {active&&isPlaying?<span className="absolute inset-0 flex items-center justify-center bg-black/40"><span className="flex items-end gap-0.5"><span className="h-2 w-0.5 bg-violet-400 drift-animate" style={{animationDelay:'0s'}}/><span className="h-3 w-0.5 bg-violet-400 drift-animate" style={{animationDelay:'-0.2s'}}/><span className="h-2.5 w-0.5 bg-violet-400 drift-animate" style={{animationDelay:'-0.4s'}}/></span></span>:null}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-medium text-white">{track.title}</p>
+                              <p className="truncate text-[11px] text-zinc-400">{track.artist}</p>
+                            </div>
+                          </button>
+                          <button type="button" onClick={()=>toggleFavorite(track)} aria-label={fav?'Видалити з обраних':'Додати до обраних'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-all duration-300 hover:scale-110">
+                            <Heart className={`h-3.5 w-3.5 ${fav?'fill-red-500 text-red-500':'text-zinc-500 hover:text-red-500'}`}/>
+                          </button>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ) : null}
+
+            {view==='queue' ? (
+              <ul className="space-y-1.5">
+                {queue.length===0?<li className="px-2 py-6 text-center text-xs text-zinc-500">Черга порожня</li>:queue.map((track,trackIndex)=>{
+                  const active=trackIndex===currentIndex
+                  return (
+                    <li key={`${track.id}-${trackIndex}`}>
+                      <button type="button" onClick={()=>{setCurrentIndex(trackIndex);playTrack(track)}} className={`flex w-full items-center gap-2.5 rounded-lg border px-2 py-1.5 text-left transition-all duration-300 ${active?'border-violet-500/40 bg-violet-500/10':'border-transparent hover:bg-zinc-950/50'}`}>
+                        <span className={`w-4 text-xs tabular-nums ${active?'text-violet-400':'text-zinc-500'}`}>{trackIndex+1}</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-medium text-white">{track.title}</p>
+                          <p className="truncate text-[11px] text-zinc-400">{track.artist}</p>
+                        </div>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : null}
+
+            {view==='favorites' ? (
+              <ul className="space-y-1.5">
+                {favorites.length===0?<li className="px-2 py-6 text-center text-xs text-zinc-500">Обраних композицій немає</li>:favorites.map(track=>{
+                  const active=current?.id===track.id
+                  return (
+                    <li key={track.id}>
+                      <div className={`flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-all duration-300 ${active?'border-violet-500/40 bg-violet-500/10':'border-transparent hover:bg-zinc-950/50'}`}>
+                        <button type="button" onClick={()=>playFavorite(track)} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+                          <div className="h-9 w-9 shrink-0 overflow-hidden rounded bg-zinc-900">{track.artworkUrl?<img src={track.artworkUrl} alt={track.album} className="h-full w-full object-cover" loading="lazy"/>:null}</div>
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-medium text-white">{track.title}</p>
+                            <p className="truncate text-[11px] text-zinc-400">{track.artist}</p>
+                          </div>
+                        </button>
+                        <button type="button" onClick={()=>toggleFavorite(track)} aria-label="Видалити з обраних" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-500 transition-all duration-300 hover:scale-110 hover:text-red-500"><Heart className="h-3.5 w-3.5 fill-red-500 text-red-500"/></button>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      </div>
+  )
+}
+
+function BackgroundPicker({close,themeName,applyTheme}) {
+  const bgColors=[
+    {name:'Чорний',hex:'#09090B'},
+    {name:'Темно-синій',hex:'#0F172A'},
+    {name:'Темно-фіолетовий',hex:'#1E1B4B'},
+    {name:'Темно-зелений',hex:'#052E16'},
+    {name:'Темно-сірий',hex:'#27272A'},
+    {name:'Бордовий',hex:'#450A0A'},
+  ]
+  const [selected,setSelected]=useState(()=>localStorage.getItem('blackboard-theme')||'violet')
+
+  const confirm=()=>{
+    applyTheme()
+    localStorage.setItem('blackboard-theme',themeName)
+    close()
+  }
+
+  return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-picker-overlay bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&close()}>
+    <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#18181b] p-6 shadow-2xl bg-picker-card">
+      <div className="mb-6 flex items-center gap-2">
+        <h2 className="text-lg font-bold">Тема фону</h2>
+      </div>
+      <p className="mb-6 text-xs text-zinc-500 uppercase tracking-wider">Оберіть колір фону сайту</p>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+        {bgColors.map(c=>(
+          <button key={c.hex} onClick={()=>setSelected(c.hex)} className={`flex flex-col items-center gap-2 p-3 rounded-xl border transition-all duration-200 ${selected===c.hex?'border-violet-500 bg-violet-500/10 ring-1 ring-violet-500':'border-zinc-800 bg-zinc-950/50 hover:border-zinc-700 hover:bg-zinc-950/80'}`}>
+            <span className={`bg-picker-swatch h-10 w-10 rounded-full border border-zinc-800 transition-all duration-200 ${selected===c.hex?'ring-2 ring-violet-500/50':''}`} style={{backgroundColor:c.hex}}/>
+            <span className="text-xs font-medium text-zinc-300">{c.name}</span>
+            {selected===c.hex&&<Check size={14} className="text-violet-400"/>}
+          </button>
+        ))}
+      </div>
+      <button onClick={confirm} className="w-auto h-10 px-6 rounded-lg border border-violet-600 bg-gradient-to-r from-violet-600 to-purple-600 text-white font-medium shadow-[0_0_20px_rgba(139,92,246,.3)] hover:shadow-[0_0_30px_rgba(139,92,246,.5)] hover:bg-gradient-to-r hover:from-violet-500 hover:to-purple-500 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+        <Check size={14}/>Застосувати тему
+      </button>
     </div>
   </div>
 }
 
-function BackgroundPicker({close}) {
-  return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&close()}>
-    <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#18181b] p-5 shadow-2xl">
-      <h2 className="mb-4 text-lg font-bold">Тема фону</h2>
-      <div className="space-y-3">{['#8b35ff','#ef4444','#10b981','#f59e0b','#3b82f6','#a855f7'].map(color=><button key={color} onClick={()=>{localStorage.setItem('blackboard-accent',color);applyAccent(color);close()}} className="h-10 w-full rounded-lg border border-zinc-800 flex items-center gap-3 px-3"><span className="h-6 w-6 rounded-full border border-white" style={{backgroundColor:color}}/><span className="text-sm">{color}</span></button>)}</div>
-    </div>
-  </div>
-}
-
-function SettingsModal({close,theme,setTheme,applyTheme,resetTheme}) {
+function SettingsModal({close,themeName,applyTheme,resetTheme}) {
   const [apiKey,setApiKey]=useState(localStorage.getItem('openrouter-key')||'')
   const [model,setModel]=useState(localStorage.getItem('openrouter-model')||'openrouter/free')
   const [checkStatus,setCheckStatus]=useState(null)
@@ -1034,15 +1261,6 @@ function SettingsModal({close,theme,setTheme,applyTheme,resetTheme}) {
   const statusText=checkStatus==='saved'?'Збережено':checkStatus==='ok'?'Підключення працює':checkStatus==='fail'?'Помилка підключення':checkStatus==='empty'?'Введіть ключ':null
   const statusColor=checkStatus==='saved'||checkStatus==='ok'?'text-emerald-400':checkStatus==='fail'||checkStatus==='empty'?'text-red-400':'text-violet-400'
 
-  const themeFields=[
-    {key:'accent',label:'Акцентний колір',color:'#8b35ff'},
-    {key:'bg',label:'Колір фону',color:'#09090b'},
-    {key:'card',label:'Колір карток',color:'#0d0d10'},
-    {key:'text',label:'Колір тексту',color:'#ffffff'},
-    {key:'textSecondary',label:'Колір другорядного тексту',color:'#71717a'},
-    {key:'border',label:'Колір рамок',color:'#27272a'},
-  ]
-
   const presetColors={
     violet:'#8b35ff',
     red:'#ef4444',
@@ -1052,6 +1270,24 @@ function SettingsModal({close,theme,setTheme,applyTheme,resetTheme}) {
     purple:'#a855f7',
   }
 
+  const themeOptions=[
+    {name:'Фіолетова',value:'violet',color:'#8b35ff'},
+    {name:'Синя',value:'blue',color:'#2563eb'},
+    {name:'Зелена',value:'green',color:'#10b981'},
+    {name:'Червona',value:'red',color:'#ef4444'},
+    {name:'Помаранчева',value:'orange',color:'#f59e0b'},
+    {name:'Бірюзова',value:'cyan',color:'#06b6d4'},
+  ]
+
+  const themeFields=[
+    {key:'accent',label:'Акцентний колір',color:'#8b35ff'},
+    {key:'bg',label:'Колір фону',color:'#09090b'},
+    {key:'card',label:'Колір карток',color:'#0d0d10'},
+    {key:'text',label:'Колір тексту',color:'#ffffff'},
+    {key:'textSecondary',label:'Колір другорядного тексту',color:'#71717a'},
+    {key:'border',label:'Колір рамок',color:'#27272a'},
+  ]
+
   return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={e=>e.target===e.currentTarget&&close()}>
     <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#18181b] p-6 shadow-2xl">
       <h2 className="mb-4 text-lg font-bold">Налаштування</h2>
@@ -1059,17 +1295,14 @@ function SettingsModal({close,theme,setTheme,applyTheme,resetTheme}) {
       <div className="mt-6 pt-4 border-t border-zinc-800 space-y-3">
         <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Кольорова тема</h3>
         <div className="space-y-3">
-          {themeFields.map(f=>(
-            <div key={f.key} className="flex items-center justify-between gap-3">
-              <label className="flex flex-col gap-1 text-sm w-48">
-                <span className="text-sm text-zinc-400">{f.label}</span>
-              </label>
-              <span className="h-7 w-7 rounded-full border border-zinc-800" style={{backgroundColor:presetColors[f.key]}}></span>
-            </div>
-          ))}
-          <button onClick={resetTheme} className="h-10 w-full rounded-lg border border-zinc-700 text-sm text-zinc-400 hover:border-zinc-500 hover:text-white">Скинути до стандартної теми</button>
-
-          <button onClick={resetTheme} className="h-10 w-full rounded-lg border border-zinc-700 text-sm text-zinc-400 hover:border-zinc-500 hover:text-white">Скинути до стандартної теми</button>
+          <select onChange={e=>{setThemeName(e.target.value);applyTheme()}} className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 outline-none focus:border-violet-500/60">
+            {themeOptions.map(o=>(
+              <option key={o.value} value={o.value} selected={themeName===o.value}>
+                {o.name}
+              </option>
+            ))}
+          </select>
+          <button onClick={resetTheme} className="mt-2 h-10 w-full rounded-lg border border-zinc-700 text-sm text-zinc-400 hover:border-zinc-500 hover:text-white">Скинути до стандартної теми</button>
         </div>
       </div>
 
